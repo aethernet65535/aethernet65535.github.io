@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Generated from [site].font_family in blog.toml. */
 :root {
-  --font-family: "Noto Sans Mono CJK SC", "Maple Mono", "Sarasa Mono SC", "Noto Sans Mono CJK", "Source Han Mono SC", "WenQuanYi Zen Hei Mono", "SFMono-Regular", "Cascadia Mono", "Liberation Mono", "Menlo", "Consolas", monospace;
+  --font-family: "Maple Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Noto Sans Mono CJK", "Source Han Mono SC", "WenQuanYi Zen Hei Mono", "SFMono-Regular", "Cascadia Mono", "Liberation Mono", "Menlo", "Consolas", monospace;
 }
