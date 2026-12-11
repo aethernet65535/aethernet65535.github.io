@@ -22,11 +22,13 @@ title = "关于我"
 date = "2026-03-24"
 updated = "2026-12-11"
 tags = ["about"]
+pinned = true
 
 [[articles]]
 name = "cn-virtme-ng"
 title = "virtme-ng"
 date = "2026-08-29"
+update = "2026-08-29"
 tags = ["kernel", "tools"]
 
 [[articles]]
@@ -40,4 +42,12 @@ tags = ["android", "todo"]
 name = "cn-lwn-free-kernel-rss"
 title = "LWN Free Kernel RSS"
 date = "2026-08-30"
+update = "2026-08-30"
 tags = ["tools", "python"]
+
+[[articles]]
+name = "cn-how-i-manage-file"
+title = "我如何管理文件"
+date = "2026-12-11"
+updated = "2026-12-11"
+tags = ["share"]
