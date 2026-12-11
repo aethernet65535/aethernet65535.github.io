@@ -64,7 +64,7 @@ input:focus-visible {
 
 hr {
   border: 0;
-  border-top: 1px solid currentColor;
+  border-top: 2px solid currentColor;
   margin: 1.5em 0;
 }
 

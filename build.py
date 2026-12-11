@@ -302,16 +302,11 @@ def tag_slugs(articles: tuple[Article, ...]) -> dict[str, str]:
 
 
 def article_line(article: Article) -> str:
-    suffix = (
-        f"  {', '.join(html.escape(tag) for tag in article.tags)}"
-        if article.tags
-        else ""
-    )
     marker = "[Pinned]  " if article.pinned else ""
     return (
         f"{article.updated.isoformat()}  {marker}"
         f'<a href="{html.escape(article.url, quote=True)}">'
-        f"[{html.escape(article.title)}]</a>{suffix}"
+        f"[{html.escape(article.title)}]</a>"
     )
 
 
