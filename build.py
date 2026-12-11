@@ -28,6 +28,22 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
+# The configured family is tried first; these are fallbacks for systems that do
+# not have it installed.  The generic monospace family is appended separately.
+FONT_FALLBACKS = (
+    "Maple Mono",
+    "Sarasa Mono SC",
+    "Noto Sans Mono CJK SC",
+    "Noto Sans Mono CJK",
+    "Source Han Mono SC",
+    "WenQuanYi Zen Hei Mono",
+    "SFMono-Regular",
+    "Cascadia Mono",
+    "Liberation Mono",
+    "Menlo",
+    "Consolas",
+)
+
 
 class BuildError(Exception):
     """A problem with the source tree or configuration."""
@@ -41,6 +57,7 @@ class Article:
     updated: date
     tags: tuple[str, ...]
     text: str
+    pinned: bool = False
 
     @property
     def url(self) -> str:
@@ -58,12 +75,23 @@ class Site:
     content_license_url: str
     code_license: str
     code_license_url: str
+    font_family: str
     articles: tuple[Article, ...]
 
     def by_updated(self) -> tuple[Article, ...]:
         """Return articles newest-updated first, preserving config order on ties."""
         return tuple(
             sorted(self.articles, key=lambda article: article.updated, reverse=True)
+        )
+
+    def for_index(self) -> tuple[Article, ...]:
+        """Return pinned articles first, then newest-updated first."""
+        return tuple(
+            sorted(
+                self.articles,
+                key=lambda article: (article.pinned, article.updated),
+                reverse=True,
+            )
         )
 
 
@@ -102,6 +130,37 @@ def _parse_tags(entry: dict[str, object], where: str) -> tuple[str, ...]:
     return tuple(tags)
 
 
+def _parse_font_family(site_data: dict[str, object]) -> str:
+    value = site_data.get("font_family", "Noto Sans Mono CJK SC")
+    if not isinstance(value, str):
+        raise BuildError("[site]: 'font_family' must be a string")
+    family = value.strip()
+    if not family:
+        raise BuildError("[site]: 'font_family' must not be empty")
+    if len(family) > 100:
+        raise BuildError("[site]: 'font_family' is too long")
+    forbidden = set('"\\,;{}<>\n\r')
+    if any(character in forbidden for character in family):
+        raise BuildError(
+            "[site]: 'font_family' must be one plain family name, without "
+            "quotes, commas, braces, semicolons, or angle brackets"
+        )
+    return family
+
+
+def font_stack(family: str) -> str:
+    """Build a CSS font-family value with the configured family first."""
+    names: list[str] = []
+    seen: set[str] = set()
+    for name in (family, *FONT_FALLBACKS):
+        key = name.casefold()
+        if key not in seen:
+            seen.add(key)
+            names.append(f'"{name}"')
+    names.append("monospace")
+    return ", ".join(names)
+
+
 def load_site(config_path: Path) -> Site:
     try:
         with config_path.open("rb") as handle:
@@ -128,6 +187,7 @@ def load_site(config_path: Path) -> Site:
     content_license_url = _require_str(site_data, "content_license_url", "[site]")
     code_license = _require_str(site_data, "code_license", "[site]")
     code_license_url = _require_str(site_data, "code_license_url", "[site]")
+    font_family = _parse_font_family(site_data)
 
     raw_articles = data.get("articles", [])
     if not isinstance(raw_articles, list):
@@ -158,6 +218,10 @@ def load_site(config_path: Path) -> Site:
         if updated < published:
             raise BuildError(f"{where}: 'updated' is older than 'date'")
 
+        pinned = entry.get("pinned", False)
+        if not isinstance(pinned, bool):
+            raise BuildError(f"{where}: 'pinned' must be true or false")
+
         tags = _parse_tags(entry, where)
         source_path = config_path.parent / "src" / f"{name}.txt"
         try:
@@ -177,6 +241,7 @@ def load_site(config_path: Path) -> Site:
                 updated=updated,
                 tags=tags,
                 text=text,
+                pinned=pinned,
             )
         )
 
@@ -190,6 +255,7 @@ def load_site(config_path: Path) -> Site:
         content_license_url=content_license_url,
         code_license=code_license,
         code_license_url=code_license_url,
+        font_family=font_family,
         articles=tuple(articles),
     )
 
@@ -241,8 +307,9 @@ def article_line(article: Article) -> str:
         if article.tags
         else ""
     )
+    marker = "[Pinned]  " if article.pinned else ""
     return (
-        f"{article.updated.isoformat()}  "
+        f"{article.updated.isoformat()}  {marker}"
         f'<a href="{html.escape(article.url, quote=True)}">'
         f"[{html.escape(article.title)}]</a>{suffix}"
     )
@@ -263,7 +330,7 @@ def render_page(site: Site, title: str, body: str) -> str:
 
 
 def render_index(site: Site) -> str:
-    articles = site.by_updated()
+    articles = site.for_index()
     listing = "\n".join(article_line(article) for article in articles)
     body = render_template(
         "index.html",
@@ -339,6 +406,16 @@ def render_search(site: Site) -> str:
     return render_page(site, f"Search - {site.title}", body)
 
 
+def render_font_css(site: Site) -> str:
+    return (
+        "/* SPDX-License-Identifier: GPL-2.0-only */\n"
+        "/* Generated from [site].font_family in blog.toml. */\n"
+        ":root {\n"
+        f"  --font-family: {font_stack(site.font_family)};\n"
+        "}\n"
+    )
+
+
 def render_search_index(site: Site) -> str:
     entries = [
         {
@@ -394,6 +471,7 @@ def build_site(output: Path) -> Site:
         )
     (output / "tags.html").write_text(render_tags(site, slugs), encoding="utf-8")
     (output / "search.html").write_text(render_search(site), encoding="utf-8")
+    (assets / "font.css").write_text(render_font_css(site), encoding="utf-8")
     (assets / "search-index.js").write_text(render_search_index(site), encoding="utf-8")
     return site
 

@@ -11,19 +11,7 @@ html {
 
 body {
   margin: 24px;
-  font-family:
-    "Sarasa Mono SC",
-    "Noto Sans Mono CJK SC",
-    "Noto Sans Mono CJK",
-    "Source Han Mono SC",
-    "WenQuanYi Zen Hei Mono",
-    ui-monospace,
-    "SFMono-Regular",
-    "Cascadia Mono",
-    "Liberation Mono",
-    Menlo,
-    Consolas,
-    monospace;
+  font-family: var(--font-family, monospace);
   font-size: 16px;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
@@ -55,8 +43,9 @@ pre {
   overflow-wrap: anywhere;
 }
 
-a {
-  color: inherit;
+a,
+a:visited {
+  color: #0000ee;
   text-decoration: none;
 }
 

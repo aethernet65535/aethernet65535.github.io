@@ -7,11 +7,15 @@ heading = "Blog of Liew Rui Yan"
 tagline = "> Fantazio ne estas sen siaj uzoj."
 lang = "zh-CN"
 author = "Liew Rui Yan"
+# First family in the CSS stack.  `./tools/font.py list` shows installed names.
+font_family = "Noto Sans Mono CJK SC"
 content_license = "CC0 1.0"
 content_license_url = "https://creativecommons.org/publicdomain/zero/1.0/"
 code_license = "GPL-2.0-only"
 code_license_url = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
 
+# Optional: add `pinned = true` to an article to keep it at the top of the
+# index.
 [[articles]]
 name = "cn-about-me"
 title = "关于我"
