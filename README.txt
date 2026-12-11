@@ -1,0 +1,148 @@
+BLOG
+====
+
+A small static blog built from plain-text sources.  The generator uses only
+the Python standard library; the published pages have no third-party runtime
+dependencies.
+
+
+REQUIREMENTS
+------------
+
+  Python 3.11 or newer (the generator uses tomllib from the standard library).
+
+
+BUILD
+-----
+
+  python3 build.py
+
+The site is written to docs/.  That directory is committed because GitHub
+Pages serves it directly.
+
+
+PREVIEW
+-------
+
+  python3 -m http.server --directory docs 8000
+
+Then open http://localhost:8000/
+
+
+ADD AN ARTICLE
+--------------
+
+1. Put the article text in src/<name>.txt.  The file is rendered verbatim:
+   there is no Markdown parser, no automatic linking, and no rewriting.  Only
+   HTML metacharacters are escaped.
+
+2. Add an entry to blog.toml:
+
+     [[articles]]
+     name = "example"
+     title = "Example"
+     date = "2026-12-11"
+     updated = "2026-12-12"   # optional; defaults to date
+     tags = ["example", "notes"]
+     pinned = true             # optional; defaults to false
+
+   name must match [a-z0-9][a-z0-9-]* and must have a matching file in src/.
+   Dates use ISO 8601.  Articles are sorted by updated, newest first; equal
+   dates keep their order in blog.toml.
+
+3. Run python3 build.py and commit the regenerated docs/ directory.
+
+
+PINNED ARTICLES
+---------------
+
+Add
+
+  pinned = true
+
+to an article entry to keep it at the top of the index.  Pinned articles are
+marked [Pinned] and are ordered by updated date among themselves.  The rest
+of the index follows by updated date.  Tag and search pages keep their normal
+date ordering.
+
+Remove the line, or set it to false, to unpin the article.
+
+
+FONTS
+-----
+
+The first font family is configured in blog.toml:
+
+  font_family = "Noto Sans Mono CJK SC"
+
+List installed candidates:
+
+  ./tools/font.py list
+
+Change the family and rebuild in one step:
+
+  ./tools/font.py set "Maple Mono"
+
+GitHub Pages only serves static files, so a permanent font change still has
+to be rebuilt and pushed.  The script edits blog.toml and runs build.py for
+you.  The generated docs/assets/font.css contains the configured family,
+a fallback stack, and the generic monospace family.  Edit the fallback list
+in build.py if you need a different set of fallbacks.
+
+Only one family name goes in blog.toml.  Quotes, commas, braces, semicolons,
+and angle brackets are rejected so the value cannot break the generated CSS.
+
+
+COMMIT MESSAGES
+---------------
+
+The repository uses Conventional Commits.  Stage the changes first, then run:
+
+  git add -A
+  ./tools/commit.py
+
+The helper compares blog.toml in HEAD with the staged copy, lists added,
+removed, pinned, unpinned, and updated article titles, and includes other
+changed files.  It prints a Conventional Commit message.  To commit the
+staged changes with a sign-off:
+
+  ./tools/commit.py --commit
+
+Override the generated header when the default is not specific enough:
+
+  ./tools/commit.py --type feat --scope site --subject "add font picker"
+
+The generated body is kept when an override is used.
+
+
+LAYOUT
+------
+
+  build.py             generator
+  blog.toml            site settings and article metadata
+  src/                 article sources, one .txt file per article
+  templates/           HTML templates
+  static/              stylesheet and search code
+  tools/font.py        list or change the configured font
+  tools/commit.py      generate a Conventional Commit message
+  docs/                generated site (committed)
+
+The generated site contains index.html, one page per article, tags.html,
+search.html, and assets/ with the stylesheet, font settings, search code,
+and generated search index.  The search runs entirely in the browser.
+
+
+LICENSE
+-------
+
+The generator and front-end code (build.py, templates/, static/, and tools/)
+are licensed under the GNU General Public License, version 2 only
+(GPL-2.0-only).  The full text is in LICENSE.
+
+Article text (src/*.txt), the article text rendered into the generated pages,
+and this README are dedicated to the public domain under CC0 1.0.  The full
+text is in LICENSE-content.
+
+Third-party quotations, links, names, and trademarks remain with their
+respective owners.  The CC0 dedication covers only text written by the
+author.
