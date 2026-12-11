@@ -1,0 +1,157 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: #fff;
+  color: #000;
+}
+
+body {
+  margin: 24px;
+  font-family:
+    "Sarasa Mono SC",
+    "Noto Sans Mono CJK SC",
+    "Noto Sans Mono CJK",
+    "Source Han Mono SC",
+    "WenQuanYi Zen Hei Mono",
+    ui-monospace,
+    "SFMono-Regular",
+    "Cascadia Mono",
+    "Liberation Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 760px) {
+  body {
+    max-width: 920px;
+    margin: 32px 48px;
+  }
+}
+
+main,
+footer {
+  display: block;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 2px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid currentColor;
+  margin: 1.5em 0;
+}
+
+footer {
+  margin-top: 2.5em;
+}
+
+form {
+  margin: 0 0 1.5em;
+}
+
+label,
+input,
+button {
+  font: inherit;
+  line-height: inherit;
+}
+
+label {
+  margin-right: 0.5em;
+}
+
+input[type="search"] {
+  box-sizing: border-box;
+  width: min(100%, 28em);
+  margin-right: 0.5em;
+  padding: 0 0.25em;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0;
+}
+
+button {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+button:hover {
+  text-decoration-thickness: 2px;
+}
+
+#results {
+  margin-top: 1.5em;
+}
+
+.result {
+  margin: 0 0 1.25em;
+}
+
+.meta {
+  white-space: pre-wrap;
+}
+
+.snippet {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#results:empty {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  body {
+    margin: 16px;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    margin: 0.25em 0;
+  }
+}

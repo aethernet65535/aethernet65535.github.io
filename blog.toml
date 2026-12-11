@@ -1,0 +1,13 @@
+# Site-wide settings and article metadata.
+# Dates use ISO 8601 (YYYY-MM-DD). `updated` is optional and defaults to `date`.
+
+[site]
+title = "刘睿彦 (Liew Rui Yan)"
+heading = "Blog of Liew Rui Yan"
+tagline = "> Fantazio ne estas sen siaj uzoj."
+lang = "zh-CN"
+author = "Liew Rui Yan"
+content_license = "CC0 1.0"
+content_license_url = "https://creativecommons.org/publicdomain/zero/1.0/"
+code_license = "GPL-2.0-only"
+code_license_url = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
