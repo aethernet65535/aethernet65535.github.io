@@ -11,3 +11,29 @@ content_license = "CC0 1.0"
 content_license_url = "https://creativecommons.org/publicdomain/zero/1.0/"
 code_license = "GPL-2.0-only"
 code_license_url = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+
+[[articles]]
+name = "cn-about-me"
+title = "关于我"
+date = "2026-03-24"
+updated = "2026-12-11"
+tags = ["about"]
+
+[[articles]]
+name = "cn-virtme-ng"
+title = "virtme-ng"
+date = "2026-08-29"
+tags = ["kernel", "tools"]
+
+[[articles]]
+name = "todo"
+title = "TODO List"
+date = "2026-08-30"
+updated = "2026-12-11"
+tags = ["android", "todo"]
+
+[[articles]]
+name = "cn-lwn-free-kernel-rss"
+title = "LWN Free Kernel RSS"
+date = "2026-08-30"
+tags = ["tools", "python"]

@@ -1,0 +1,34 @@
+刘睿彦 Liew Rui Yan
+===================
+
+> Fantazio ne estas sen siaj uzoj.
+
+我是一名自由软件爱好者。
+
+我目前较常做的事情是：
+- 向 OSM 贡献本地 POI 信息
+- 修复一些安卓 App 的 Bug
+
+主要研究与兴趣
+--------------
+
+- 内存管理（Memory Management）
+- Linux 内核（Linux Kernel）
+- OSM（OpenStreetMap）
+
+联系方式
+--------
+
+- 邮件：aethernet65535@gmail.com
+- Telegram：https://t.me/Aether65535
+- GitHub：https://github.com/aethernet65535
+
+其他
+----
+
+- Linux 贡献记录 [1]
+
+引用
+----
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&q=Liew+Rui+Yan
