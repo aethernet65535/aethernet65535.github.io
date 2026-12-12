@@ -32,9 +32,10 @@ Then open http://localhost:8000/
 ADD AN ARTICLE
 --------------
 
-1. Put the article text in src/<name>.txt.  The file is rendered verbatim:
-   there is no Markdown parser, no automatic linking, and no rewriting.  Only
-   HTML metacharacters are escaped.
+1. Put the article text in src/<name>.txt.  The file is plain text.  The
+   generator joins hard-wrapped prose lines, adds spacing between Chinese and
+   Latin text, and keeps the line structure of fenced and indented code.  It
+   does not parse Markdown, create links, or modify the source file.
 
 2. Add an entry to blog.toml:
 
@@ -51,6 +52,23 @@ ADD AN ARTICLE
    dates keep their order in blog.toml.
 
 3. Run python3 build.py and commit the regenerated docs/ directory.
+
+
+FORMATTING
+----------
+
+Formatting happens at build time.  src/*.txt is never modified.
+
+  - Blank lines separate paragraphs.
+  - Consecutive prose lines are joined; the browser wraps the paragraph.
+  - A line followed by a line of === or --- is a heading.  Both lines keep
+    their current style.
+  - Lines inside a ''' block keep their line breaks exactly; the ''' lines
+    themselves are not displayed.
+  - List items, blockquotes, and four-space-indented code keep their lines.
+  - Chinese and Latin letters or digits get a space between them.  Punctuation
+    is left alone, so "中文, English" stays as written.
+  - A line that starts with [1], [2], and so on is kept on its own line.
 
 
 PINNED ARTICLES

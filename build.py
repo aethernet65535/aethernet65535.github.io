@@ -3,10 +3,10 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Build the static blog from plain-text sources.
 
-Article bodies are deliberately not parsed as Markdown.  The generator only
-escapes HTML metacharacters and places the text inside a <pre><code> block, so
-the rendered article is the source file, byte for byte, apart from HTML
-escaping and the final newline.
+Article bodies are not parsed as Markdown, but they are normalized for the web:
+hard-wrapped prose is joined into paragraphs, Chinese and Latin text gets the
+usual spacing, and fenced or indented code keeps its line breaks.  The source
+files are never modified.
 """
 
 from __future__ import annotations
@@ -309,6 +309,222 @@ def article_line(article: Article) -> str:
     )
 
 
+CJK_RANGES = (
+    (0x3007, 0x3007),
+    (0x3400, 0x4DBF),
+    (0x4E00, 0x9FFF),
+    (0xF900, 0xFAFF),
+    (0x20000, 0x2FA1F),
+)
+SETEXT_UNDERLINE_RE = re.compile(r"^[=-]{3,}$")
+LIST_MARKER_RE = re.compile(r"^(?:[-*+]|\[[A-Za-z]\]\s*-)\s+")
+REFERENCE_RE = re.compile(r"^\[\d+\]\s")
+FENCE = "'''"
+
+
+def _is_cjk(char: str) -> bool:
+    code = ord(char)
+    return any(start <= code <= end for start, end in CJK_RANGES)
+
+
+def _is_word(char: str) -> bool:
+    return char.isascii() and char.isalnum()
+
+
+def _needs_space(left: str, right: str) -> bool:
+    if left.isspace() or right.isspace():
+        return False
+    return (_is_cjk(left) and _is_word(right)) or (
+        _is_word(left) and _is_cjk(right)
+    )
+
+
+def _space_cjk(text: str) -> str:
+    """Insert spaces between Chinese characters and ASCII letters/digits."""
+    if not text:
+        return text
+    parts = [text[0]]
+    for char in text[1:]:
+        if _needs_space(parts[-1], char):
+            parts.append(" ")
+        parts.append(char)
+    return "".join(parts)
+
+
+def _join_wrapped(left: str, right: str) -> str:
+    """Join two hard-wrapped lines without inserting a space in Chinese text."""
+    left = left.rstrip()
+    right = right.lstrip()
+    if not left:
+        return right
+    if not right:
+        return left
+    if _is_cjk(left[-1]) and _is_cjk(right[0]):
+        return left + right
+    if _needs_space(left[-1], right[0]) or (
+        _is_word(left[-1]) and _is_word(right[0])
+    ):
+        return f"{left} {right}"
+    return left + right
+
+
+def _join_parts(parts: list[str]) -> str:
+    text = ""
+    for part in parts:
+        part = part.strip()
+        if not part:
+            continue
+        text = _join_wrapped(text, part) if text else part
+    return text
+
+
+def _is_indented(line: str) -> bool:
+    return line.startswith(("    ", "\t"))
+
+
+def _is_underline(line: str) -> bool:
+    return bool(SETEXT_UNDERLINE_RE.match(line.strip()))
+
+
+def format_article(text: str) -> str:
+    """Normalize an article body for display without changing the source file.
+
+    Prose paragraphs are joined; blank lines separate blocks.  Setext headings,
+    lists, quotes, fenced blocks, and indented code keep their line structure.
+    Fence lines are removed, and Chinese/Latin spacing is applied outside code.
+    """
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    blocks: list[str] = []
+    index = 0
+    total = len(lines)
+
+    while index < total:
+        line = lines[index]
+        if not line.strip():
+            index += 1
+            continue
+
+        if line.strip() == FENCE:
+            start = index
+            index += 1
+            body: list[str] = []
+            while index < total and lines[index].strip() != FENCE:
+                body.append(lines[index])
+                index += 1
+            if index >= total:
+                raise BuildError(
+                    f"unclosed {FENCE} fence starting on line {start + 1}"
+                )
+            index += 1
+            blocks.append("\n".join(body))
+            continue
+
+        if index + 1 < total and _is_underline(lines[index + 1]):
+            heading = _space_cjk(line.strip())
+            blocks.append(f"{heading}\n{lines[index + 1].strip()}")
+            index += 2
+            continue
+
+        if _is_underline(line):
+            blocks.append(line.strip())
+            index += 1
+            continue
+
+        if _is_indented(line):
+            body = []
+            while index < total:
+                candidate = lines[index]
+                if candidate.strip():
+                    if not _is_indented(candidate):
+                        break
+                    body.append(candidate.rstrip())
+                    index += 1
+                    continue
+
+                next_index = index
+                while next_index < total and not lines[next_index].strip():
+                    next_index += 1
+                if next_index < total and _is_indented(lines[next_index]):
+                    body.extend(lines[index:next_index])
+                    index = next_index
+                    continue
+                break
+            blocks.append("\n".join(body))
+            continue
+
+        if LIST_MARKER_RE.match(line):
+            items = []
+            while index < total and lines[index].strip():
+                if not LIST_MARKER_RE.match(lines[index]):
+                    break
+                item = lines[index].strip()
+                index += 1
+                while index < total and lines[index].strip():
+                    candidate = lines[index]
+                    if (
+                        LIST_MARKER_RE.match(candidate)
+                        or REFERENCE_RE.match(candidate)
+                        or candidate.strip() == FENCE
+                        or _is_underline(candidate)
+                        or _is_indented(candidate)
+                    ):
+                        break
+                    if index + 1 < total and (
+                        lines[index + 1].strip() == FENCE
+                        or _is_indented(lines[index + 1])
+                    ):
+                        break
+                    item = _join_wrapped(item, candidate)
+                    index += 1
+                items.append(_space_cjk(item))
+                if index >= total or not lines[index].strip():
+                    break
+                if not LIST_MARKER_RE.match(lines[index]):
+                    break
+            blocks.append("\n".join(items))
+            continue
+
+        if line.lstrip().startswith(">"):
+            parts = []
+            while index < total and lines[index].lstrip().startswith(">"):
+                raw = lines[index].lstrip()[1:]
+                parts.append(raw.strip())
+                index += 1
+            blocks.append(f"> {_space_cjk(_join_parts(parts))}")
+            continue
+
+        if REFERENCE_RE.match(line):
+            references = []
+            while index < total and REFERENCE_RE.match(lines[index]):
+                references.append(_space_cjk(lines[index].strip()))
+                index += 1
+            blocks.append("\n".join(references))
+            continue
+
+        parts = [line]
+        index += 1
+        while index < total and lines[index].strip():
+            candidate = lines[index]
+            if (
+                candidate.strip() == FENCE
+                or _is_indented(candidate)
+                or LIST_MARKER_RE.match(candidate)
+                or REFERENCE_RE.match(candidate)
+                or candidate.lstrip().startswith(">")
+                or _is_underline(candidate)
+            ):
+                break
+            if index + 1 < total and _is_underline(lines[index + 1]):
+                break
+            parts.append(candidate)
+            index += 1
+        blocks.append(_space_cjk(_join_parts(parts)))
+
+    if not blocks:
+        return ""
+    return "\n\n".join(blocks) + "\n"
+
+
 def render_page(site: Site, title: str, body: str) -> str:
     return render_template(
         "base.html",
@@ -337,7 +553,7 @@ def render_index(site: Site) -> str:
 
 
 def render_article(site: Site, article: Article, slugs: dict[str, str]) -> str:
-    content = html.escape(article.text)
+    content = html.escape(format_article(article.text))
     if not content.endswith("\n"):
         content += "\n"
 
@@ -417,7 +633,7 @@ def render_search_index(site: Site) -> str:
             "url": article.url,
             "updated": article.updated.isoformat(),
             "tags": list(article.tags),
-            "text": article.text,
+            "text": format_article(article.text),
         }
         for article in site.by_updated()
     ]
