@@ -9,7 +9,7 @@ the edit and the rebuild one step.
 
     ./tools/font.py list
     ./tools/font.py show
-    ./tools/font.py set "Sarasa Gothic Mono"
+    ./tools/font.py set "Blog Mono"
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "blog.toml"
-DEFAULT_FONT = "Sarasa Gothic Mono"
+DEFAULT_FONT = "Blog Mono"
 FORBIDDEN = set('"\\,;{}<>\n\r')
 
 

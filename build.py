@@ -31,8 +31,9 @@ NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 # The configured family is tried first; these are fallbacks for systems that do
 # not have it installed.  The generic monospace family is appended separately.
 FONT_FALLBACKS = (
-    "Sarasa Mono SC",
+    "Maple Mono NF CN",
     "Maple Mono",
+    "Sarasa Mono SC",
     "Noto Sans Mono CJK SC",
     "Noto Sans Mono CJK",
     "Source Han Mono SC",
@@ -43,6 +44,13 @@ FONT_FALLBACKS = (
     "Menlo",
     "Consolas",
 )
+
+# The family and file names of the bundled CJK monospace font.  It is a
+# subset of Maple Mono NF CN; the subset is renamed Blog Mono to comply with
+# the OFL Reserved Font Name.  See static/fonts/OFL.txt.  tools/font_subset.py
+# rebuilds the WOFF2 after the site text changes.
+BUNDLED_FONT_FAMILY = "Blog Mono"
+BUNDLED_FONT_FILE = "fonts/blog-mono.woff2"
 
 
 class BuildError(Exception):
@@ -334,9 +342,7 @@ def _is_word(char: str) -> bool:
 def _needs_space(left: str, right: str) -> bool:
     if left.isspace() or right.isspace():
         return False
-    return (_is_cjk(left) and _is_word(right)) or (
-        _is_word(left) and _is_cjk(right)
-    )
+    return (_is_cjk(left) and _is_word(right)) or (_is_word(left) and _is_cjk(right))
 
 
 def _space_cjk(text: str) -> str:
@@ -361,9 +367,7 @@ def _join_wrapped(left: str, right: str) -> str:
         return left
     if _is_cjk(left[-1]) and _is_cjk(right[0]):
         return left + right
-    if _needs_space(left[-1], right[0]) or (
-        _is_word(left[-1]) and _is_word(right[0])
-    ):
+    if _needs_space(left[-1], right[0]) or (_is_word(left[-1]) and _is_word(right[0])):
         return f"{left} {right}"
     return left + right
 
@@ -412,9 +416,7 @@ def format_article(text: str) -> str:
                 body.append(lines[index])
                 index += 1
             if index >= total:
-                raise BuildError(
-                    f"unclosed {FENCE} fence starting on line {start + 1}"
-                )
+                raise BuildError(f"unclosed {FENCE} fence starting on line {start + 1}")
             index += 1
             blocks.append("\n".join([FENCE, *body, FENCE]))
             continue
@@ -617,10 +619,21 @@ def render_search(site: Site) -> str:
 
 
 def render_font_css(site: Site) -> str:
+    face = ""
+    if site.font_family.casefold() == BUNDLED_FONT_FAMILY.casefold():
+        face = (
+            "@font-face {\n"
+            f'  font-family: "{BUNDLED_FONT_FAMILY}";\n'
+            f'  src: local("{BUNDLED_FONT_FAMILY}"), '
+            f'url("{BUNDLED_FONT_FILE}") format("woff2");\n'
+            "  font-style: normal;\n"
+            "  font-weight: 400;\n"
+            "  font-display: swap;\n"
+            "}\n\n"
+        )
     return (
         "/* SPDX-License-Identifier: GPL-2.0-only */\n"
-        "/* Generated from [site].font_family in blog.toml. */\n"
-        ":root {\n"
+        "/* Generated from [site].font_family in blog.toml. */\n" + face + ":root {\n"
         f"  --font-family: {font_stack(site.font_family)};\n"
         "}\n"
     )
@@ -672,6 +685,15 @@ def build_site(output: Path) -> Site:
         if not source.is_file():
             raise BuildError(f"missing static file: {source}")
         shutil.copy2(source, assets / name)
+
+    fonts = ROOT / "static" / "fonts"
+    if not fonts.is_dir():
+        raise BuildError(f"missing static font directory: {fonts}")
+    if site.font_family.casefold() == BUNDLED_FONT_FAMILY.casefold():
+        bundled = fonts / "blog-mono.woff2"
+        if not bundled.is_file():
+            raise BuildError(f"missing bundled font: {bundled}")
+    shutil.copytree(fonts, assets / "fonts")
 
     (output / ".nojekyll").write_text("", encoding="utf-8")
     (output / "index.html").write_text(render_index(site), encoding="utf-8")

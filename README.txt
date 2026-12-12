@@ -2,14 +2,17 @@ BLOG
 ====
 
 A small static blog built from plain-text sources.  The generator uses only
-the Python standard library; the published pages have no third-party runtime
-dependencies.
+the Python standard library; the published pages have no third-party
+JavaScript or CSS.  The bundled font is under the SIL Open Font License.
 
 
 REQUIREMENTS
 ------------
 
   Python 3.11 or newer (the generator uses tomllib from the standard library).
+
+Rebuilding the bundled font subset also needs pyftsubset from fontTools and
+woff2_compress.  Normal site builds do not need either tool.
 
 
 BUILD
@@ -88,9 +91,36 @@ Remove the line, or set it to false, to unpin the article.
 FONTS
 -----
 
-The first font family is configured in blog.toml:
+The site ships a subset of Maple Mono NF CN under the SIL Open Font License
+1.1.  The subset and its license are in static/fonts/.  build.py copies them
+to docs/assets/fonts/ and writes an @font-face rule into font.css.
 
-  font_family = "Sarasa Gothic Mono"
+Maple Mono NF CN has the OFL Reserved Font Name "Maple Mono".  Because a
+subset is a modified version, the font metadata and CSS family are renamed
+Blog Mono.  The glyph outlines are unchanged.
+
+The family is configured in blog.toml:
+
+  font_family = "Blog Mono"
+
+The subset covers the characters currently used by src/*.txt,
+templates/*.html, and blog.toml.  New characters outside that set fall back to
+the next family in the CSS stack.  Maple Mono NF CN itself has no glyphs for
+the characters ≦, ≧, and ､; those three also use the next fallback.  After
+changing article text, regenerate the subset from a full Maple Mono NF CN
+font:
+
+  ./tools/font_subset.py --source /path/to/MapleMono-NF-CN-Regular.ttf
+
+Then run python3 build.py and commit the changed
+static/fonts/blog-mono.woff2.  Check coverage without rebuilding:
+
+  ./tools/font_subset.py --check
+
+The font is OFL-1.1, not GPL or CC0; static/fonts/OFL.txt has the full text.
+The @font-face rule is generated only when font_family is exactly
+"Blog Mono".  Changing the family with tools/font.py still works, but another
+family will not use the bundled file.
 
 List installed candidates:
 
@@ -98,7 +128,7 @@ List installed candidates:
 
 Change the family and rebuild in one step:
 
-  ./tools/font.py set "Maple Mono"
+  ./tools/font.py set "Sarasa Gothic Mono"
 
 GitHub Pages only serves static files, so a permanent font change still has
 to be rebuilt and pushed.  The script edits blog.toml and runs build.py for
@@ -139,8 +169,10 @@ LAYOUT
   blog.toml            site settings and article metadata
   src/                 article sources, one .txt file per article
   templates/           HTML templates
-  static/              stylesheet and search code
+  static/              stylesheet, search code, and bundled fonts
+  static/fonts/        Blog Mono subset and OFL license
   tools/font.py        list or change the configured font
+  tools/font_subset.py rebuild or check the bundled font subset
   tools/commit.py      generate a Conventional Commit message
   docs/                generated site (committed)
 
@@ -159,6 +191,11 @@ are licensed under the GNU General Public License, version 2 only
 Article text (src/*.txt), the article text rendered into the generated pages,
 and this README are dedicated to the public domain under CC0 1.0.  The full
 text is in LICENSE-content.
+
+The bundled Blog Mono font is a modified subset of Maple Mono NF CN and is a
+separate work under the SIL Open Font License 1.1; static/fonts/OFL.txt has
+the full text.  It is not covered by the GPL or CC0 dedications above.
+Copyright (c) 2022, subframe7536 (https://github.com/subframe7536).
 
 Third-party quotations, links, names, and trademarks remain with their
 respective owners.  The CC0 dedication covers only text written by the

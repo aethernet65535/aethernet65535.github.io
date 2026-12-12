@@ -1,5 +1,13 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Generated from [site].font_family in blog.toml. */
+@font-face {
+  font-family: "Blog Mono";
+  src: local("Blog Mono"), url("fonts/blog-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  --font-family: "Sarasa Gothic Mono", "Sarasa Mono SC", "Maple Mono", "Noto Sans Mono CJK SC", "Noto Sans Mono CJK", "Source Han Mono SC", "WenQuanYi Zen Hei Mono", "SFMono-Regular", "Cascadia Mono", "Liberation Mono", "Menlo", "Consolas", monospace;
+  --font-family: "Blog Mono", "Maple Mono NF CN", "Maple Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Noto Sans Mono CJK", "Source Han Mono SC", "WenQuanYi Zen Hei Mono", "SFMono-Regular", "Cascadia Mono", "Liberation Mono", "Menlo", "Consolas", monospace;
 }
