@@ -61,9 +61,8 @@ Add
   pinned = true
 
 to an article entry to keep it at the top of the index.  Pinned articles are
-marked [Pinned] and are ordered by updated date among themselves.  The rest
-of the index follows by updated date.  Tag and search pages keep their normal
-date ordering.
+ordered by updated date among themselves.  The rest of the index follows by
+updated date.  Tag and search pages keep their normal date ordering.
 
 Remove the line, or set it to false, to unpin the article.
 
