@@ -64,7 +64,7 @@ Formatting happens at build time.  src/*.txt is never modified.
   - A line followed by a line of === or --- is a heading.  Both lines keep
     their current style.
   - Lines inside a ''' block keep their line breaks exactly; the ''' lines
-    themselves are not displayed.
+    are displayed as part of the text.
   - List items, blockquotes, and four-space-indented code keep their lines.
   - Chinese and Latin letters or digits get a space between them.  Punctuation
     is left alone, so "中文, English" stays as written.
@@ -90,7 +90,7 @@ FONTS
 
 The first font family is configured in blog.toml:
 
-  font_family = "Noto Sans Mono CJK SC"
+  font_family = "Sarasa Gothic Mono"
 
 List installed candidates:
 

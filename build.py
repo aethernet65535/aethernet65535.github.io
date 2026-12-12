@@ -31,8 +31,8 @@ NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 # The configured family is tried first; these are fallbacks for systems that do
 # not have it installed.  The generic monospace family is appended separately.
 FONT_FALLBACKS = (
-    "Maple Mono",
     "Sarasa Mono SC",
+    "Maple Mono",
     "Noto Sans Mono CJK SC",
     "Noto Sans Mono CJK",
     "Source Han Mono SC",
@@ -391,7 +391,7 @@ def format_article(text: str) -> str:
 
     Prose paragraphs are joined; blank lines separate blocks.  Setext headings,
     lists, quotes, fenced blocks, and indented code keep their line structure.
-    Fence lines are removed, and Chinese/Latin spacing is applied outside code.
+    Fence lines are shown, and Chinese/Latin spacing is applied outside code.
     """
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
     blocks: list[str] = []
@@ -416,7 +416,7 @@ def format_article(text: str) -> str:
                     f"unclosed {FENCE} fence starting on line {start + 1}"
                 )
             index += 1
-            blocks.append("\n".join(body))
+            blocks.append("\n".join([FENCE, *body, FENCE]))
             continue
 
         if index + 1 < total and _is_underline(lines[index + 1]):

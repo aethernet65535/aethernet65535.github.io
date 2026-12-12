@@ -22,10 +22,12 @@
 
 这款工具可以通过简单地执行简单的命令来获取一个局域网内有效的 RSS 地址，Feed 内所有的文章都是 LWN 的 Kernel 相关免费文章。
 
+&#x27;&#x27;&#x27;
     # 每 24 小时获取发布日期距今小于 30 天且大于 14 天的 Kernel 免费文章
     $ lwn-rss --period month \
       --data-dir ./data \
       &gt; ./data/lwn-rss.log 2&gt;&amp;1
+&#x27;&#x27;&#x27;
 
 这款工具目前并还没有上传到 GitHub，因为我是使用 Deepseek 辅助开发的，大部分的代码由它来写，所以我需要先进行一些修改和代码 Review 才可以上传到 GitHub 上供人们使用。
 

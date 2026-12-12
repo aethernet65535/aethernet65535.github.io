@@ -8,7 +8,7 @@ tagline = "> Fantazio ne estas sen siaj uzoj."
 lang = "zh-CN"
 author = "Liew Rui Yan"
 # First family in the CSS stack.  `./tools/font.py list` shows installed names.
-font_family = "Maple Mono"
+font_family = "Sarasa Gothic Mono"
 content_license = "CC0 1.0"
 content_license_url = "https://creativecommons.org/publicdomain/zero/1.0/"
 code_license = "GPL-2.0-only"
