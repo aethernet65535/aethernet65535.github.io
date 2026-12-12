@@ -20,7 +20,7 @@ code_license_url = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
 name = "cn-about-me"
 title = "关于我"
 date = "2026-03-24"
-updated = "2026-12-11"
+updated = "2026-12-12"
 tags = ["about"]
 pinned = true
 

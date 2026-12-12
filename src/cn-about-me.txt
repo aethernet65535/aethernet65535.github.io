@@ -16,6 +16,15 @@
 - Linux 内核（Linux Kernel）
 - OSM（OpenStreetMap）
 
+我在读什么？
+------------
+
+我现在在读一个多页压缩的 Patch [2]，好像推进几年了。虽说 mTHP + ZRAM 这
+个组合有些怪怪的，在内存紧张时申请 mTHP 多少也有些不地道。不过，看看也不
+错，主要是这东西感觉太有趣了！最近几年 mTHP 都好火，特别是内存压缩和
+SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Swap Out 是老早
+以前的事情了，没想到是近几年的（2024 左右）。
+
 联系方式
 --------
 
@@ -32,3 +41,4 @@
 ----
 
 [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&q=Liew+Rui+Yan
+[2] https://lore.kernel.org/linux-mm/20261212110548.2540976-1-nzzhao.sigma@gmail.com/T/#u
