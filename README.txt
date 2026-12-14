@@ -32,6 +32,31 @@ PREVIEW
 Then open http://localhost:8000/
 
 
+PUBLISH
+-------
+
+  ./push.py
+
+Builds docs/, stages all changes, writes a Conventional Commit message with
+tools/commit.py, signs it off, and pushes the current branch.  If the build
+fails, nothing is staged or pushed.  Inspect what would happen without
+committing:
+
+  ./push.py --dry-run
+
+If a new article needs characters outside the bundled font, pass a full
+Maple Mono NF CN font once:
+
+  ./push.py --font-source /path/to/MapleMono-NF-CN-Regular.ttf
+
+Override the generated header when needed:
+
+  ./push.py --type feat --scope site --subject "add footer"
+
+The script stages everything in the worktree, including untracked files.
+Review --dry-run first if there may be unrelated changes.
+
+
 ADD AN ARTICLE
 --------------
 
@@ -54,7 +79,8 @@ ADD AN ARTICLE
    Dates use ISO 8601.  Articles are sorted by updated, newest first; equal
    dates keep their order in blog.toml.
 
-3. Run python3 build.py and commit the regenerated docs/ directory.
+3. Run python3 build.py and commit the regenerated docs/ directory, or run
+   ./push.py to build, commit, and push in one step.
 
 
 FORMATTING
@@ -168,6 +194,7 @@ LAYOUT
 ------
 
   build.py             generator
+  push.py              build, commit, and push in one step
   blog.toml            site settings and article metadata
   src/                 article sources, one .txt file per article
   templates/           HTML templates
