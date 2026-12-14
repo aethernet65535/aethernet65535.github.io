@@ -5,11 +5,14 @@
 
     ./push.py
     ./push.py --dry-run
-    ./push.py --font-source ~/MapleMono-NF-CN-Regular.ttf
 
 The script builds docs/, stages everything, lets tools/commit.py create the
 Conventional Commit message, and pushes the current branch.  It refuses to
 commit if the build fails, so a broken site is not published.
+
+If a new article introduces characters outside the bundled font, the build
+fails.  push.py then reads the source path saved by tools/font.py and rebuilds
+the subset automatically.  It only stops when that path is missing.
 """
 
 from __future__ import annotations
@@ -17,9 +20,12 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+FONT_SOURCE = ROOT / ".font-source"
+BUNDLED_FONT = "blog mono"
 
 
 def run(args: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -35,6 +41,52 @@ def output(args: list[str]) -> str:
     ).stdout
 
 
+def configured_font() -> str:
+    try:
+        data = tomllib.loads((ROOT / "blog.toml").read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return ""
+    site = data.get("site")
+    if not isinstance(site, dict):
+        return ""
+    family = site.get("font_family")
+    return family if isinstance(family, str) else ""
+
+
+def saved_font_source() -> Path | None:
+    try:
+        value = FONT_SOURCE.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return None
+    if not value:
+        return None
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
+def build() -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "build.py")],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if result.stdout:
+        print(result.stdout, end="")
+    if result.stderr:
+        print(result.stderr, end="", file=sys.stderr)
+    return result
+
+
+def font_problem(result: subprocess.CompletedProcess[str]) -> bool:
+    return (
+        "bundled font does not cover" in result.stderr
+        or "missing bundled font" in result.stderr
+        or "font coverage file" in result.stderr
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Build, commit, and push the blog with one command."
@@ -47,28 +99,68 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--font-source",
         type=Path,
-        help="full MapleMono-NF-CN .ttf/.otf used to rebuild the font subset first",
+        help="override the saved full Maple Mono NF CN font for this run",
     )
     parser.add_argument("--type", dest="commit_type", help="override the commit type")
     parser.add_argument("--scope", help="override the commit scope")
     parser.add_argument("--subject", help="override the commit subject")
     args = parser.parse_args(argv)
 
+    override = None
     if args.font_source is not None:
-        source = args.font_source.expanduser()
-        if not source.is_file():
-            print(f"error: source font not found: {source}", file=sys.stderr)
+        override = args.font_source.expanduser()
+        if not override.is_file():
+            print(f"error: source font not found: {override}", file=sys.stderr)
             return 1
-        run(
+
+    family = configured_font()
+    result = build()
+    if (
+        result.returncode != 0
+        and family.casefold() == BUNDLED_FONT
+        and font_problem(result)
+    ):
+        source = override or saved_font_source()
+        if source is None:
+            print(
+                "error: the bundled font is missing characters, but no source "
+                "font is saved.",
+                file=sys.stderr,
+            )
+            print(
+                'run once: ./tools/font.py set "Blog Mono" --source '
+                "/path/to/MapleMono-NF-CN-Regular.ttf",
+                file=sys.stderr,
+            )
+            return 1
+        if not source.is_file():
+            print(
+                f"error: saved font source does not exist: {source}",
+                file=sys.stderr,
+            )
+            print(
+                'run: ./tools/font.py set "Blog Mono" --source '
+                "/path/to/MapleMono-NF-CN-Regular.ttf",
+                file=sys.stderr,
+            )
+            return 1
+
+        print(f"Font subset is missing glyphs; rebuilding from {source}.")
+        result = run(
             [
                 sys.executable,
                 str(ROOT / "tools" / "font_subset.py"),
                 "--source",
                 str(source),
-            ]
+            ],
+            check=False,
         )
+        if result.returncode != 0:
+            return result.returncode
+        result = build()
 
-    run([sys.executable, str(ROOT / "build.py")])
+    if result.returncode != 0:
+        return result.returncode
 
     changes = output(["git", "status", "--porcelain"])
     if not changes.strip():

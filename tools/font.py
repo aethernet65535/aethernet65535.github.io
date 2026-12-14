@@ -9,7 +9,7 @@ the edit and the rebuild one step.
 
     ./tools/font.py list
     ./tools/font.py show
-    ./tools/font.py set "Blog Mono"
+    ./tools/font.py set "Blog Mono" --source /path/to/MapleMono-NF-CN-Regular.ttf
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "blog.toml"
+SOURCE = ROOT / ".font-source"
 DEFAULT_FONT = "Blog Mono"
 FORBIDDEN = set('"\\,;{}<>\n\r')
 
@@ -90,6 +91,30 @@ def installed_families() -> list[str]:
     return sorted(families, key=str.casefold)
 
 
+def read_source() -> Path | None:
+    try:
+        value = SOURCE.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return None
+    return Path(value).expanduser() if value else None
+
+
+def write_source(path: Path) -> None:
+    SOURCE.write_text(f"{path}\n", encoding="utf-8")
+
+
+def clear_source() -> None:
+    SOURCE.unlink(missing_ok=True)
+
+
+def restore(config_text: str, source_text: str | None) -> None:
+    CONFIG.write_text(config_text, encoding="utf-8")
+    if source_text is None:
+        clear_source()
+    else:
+        SOURCE.write_text(source_text, encoding="utf-8")
+
+
 def write_family(family: str) -> None:
     text = CONFIG.read_text(encoding="utf-8")
     replacement = f'font_family = "{family}"'
@@ -111,9 +136,47 @@ def write_family(family: str) -> None:
     temporary.replace(CONFIG)
 
 
-def set_family(family: str, rebuild: bool) -> int:
+def set_family(family: str, rebuild: bool, source: Path | None) -> int:
     family = validate_family(family)
-    original = CONFIG.read_text(encoding="utf-8")
+    bundled = family.casefold() == DEFAULT_FONT.casefold()
+    if bundled:
+        if source is None:
+            raise FontError(f'--source is required when setting "{DEFAULT_FONT}"')
+        source = source.expanduser()
+        if not source.is_file():
+            raise FontError(f"source font not found: {source}")
+        if source.suffix.lower() not in (".ttf", ".otf"):
+            raise FontError("source font must be a .ttf or .otf file")
+        source = source.resolve()
+    elif source is not None:
+        raise FontError("--source is only used with Blog Mono")
+
+    original_config = CONFIG.read_text(encoding="utf-8")
+    original_source = SOURCE.read_text(encoding="utf-8") if SOURCE.is_file() else None
+
+    if bundled:
+        write_source(source)
+        if rebuild:
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "tools" / "font_subset.py"),
+                    "--source",
+                    str(source),
+                ],
+                cwd=ROOT,
+                check=False,
+            )
+            if result.returncode != 0:
+                restore(original_config, original_source)
+                print(
+                    "font subset failed; blog.toml and .font-source were restored",
+                    file=sys.stderr,
+                )
+                return result.returncode
+    else:
+        clear_source()
+
     write_family(family)
 
     if rebuild:
@@ -123,11 +186,16 @@ def set_family(family: str, rebuild: bool) -> int:
             check=False,
         )
         if result.returncode != 0:
-            CONFIG.write_text(original, encoding="utf-8")
-            print("build failed; blog.toml was restored", file=sys.stderr)
+            restore(original_config, original_source)
+            print(
+                "build failed; blog.toml and .font-source were restored",
+                file=sys.stderr,
+            )
             return result.returncode
 
     print(f'font_family = "{family}"')
+    if bundled:
+        print(f"font source = {source}")
     if rebuild:
         print("rebuilt docs/")
     print("commit and push the change when it looks right")
@@ -146,6 +214,11 @@ def main(argv: list[str] | None = None) -> int:
 
     set_parser = subparsers.add_parser("set", help="set a family and rebuild")
     set_parser.add_argument("family", help="installed font family name")
+    set_parser.add_argument(
+        "--source",
+        type=Path,
+        help="full Maple Mono NF CN .ttf/.otf; required when setting Blog Mono",
+    )
     set_parser.add_argument(
         "--no-build",
         action="store_true",
@@ -166,10 +239,16 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.command == "show":
             print(current_family())
+            source = read_source()
+            if source is not None:
+                suffix = "" if source.is_file() else " (missing)"
+                print(f"source: {source}{suffix}")
             return 0
 
         if args.command == "set":
-            return set_family(args.family, rebuild=not args.no_build)
+            return set_family(
+                args.family, rebuild=not args.no_build, source=args.source
+            )
     except FontError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

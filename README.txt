@@ -44,10 +44,14 @@ committing:
 
   ./push.py --dry-run
 
-If a new article needs characters outside the bundled font, pass a full
+If a new article needs characters outside the bundled font, save the full
 Maple Mono NF CN font once:
 
-  ./push.py --font-source /path/to/MapleMono-NF-CN-Regular.ttf
+  ./tools/font.py set "Blog Mono" --source /path/to/MapleMono-NF-CN-Regular.ttf
+
+The path is stored in .font-source at the repository root, which Git ignores.
+After that, ./push.py rebuilds the subset automatically whenever the coverage
+check fails, and only stops if the saved path no longer exists.
 
 Override the generated header when needed:
 
@@ -134,8 +138,9 @@ templates/*.html, and blog.toml.  It also writes static/fonts/coverage.txt.
 build.py checks new article text against that file and stops with an error
 instead of silently falling back to another font.  Maple Mono NF CN itself has
 no glyphs for the characters ≦, ≧, and ､; those three are deliberately left
-to the next fallback.  After changing article text, regenerate the subset from
-a full Maple Mono NF CN font:
+to the next fallback.  After changing article text, just run ./push.py: it
+rebuilds the subset from the path saved in .font-source whenever coverage
+fails.  To do the same manually:
 
   ./tools/font_subset.py --source /path/to/MapleMono-NF-CN-Regular.ttf
 
@@ -154,9 +159,15 @@ List installed candidates:
 
   ./tools/font.py list
 
-Change the family and rebuild in one step:
+Change the family and rebuild in one step.  Setting Blog Mono requires the
+source path once; it is saved for future automatic rebuilds:
 
+  ./tools/font.py set "Blog Mono" --source /path/to/MapleMono-NF-CN-Regular.ttf
   ./tools/font.py set "Sarasa Gothic Mono"
+
+Another family clears the saved source path.  The path lives in .font-source,
+which Git ignores, so a clone can build the bundled font without needing the
+20 MB original.
 
 GitHub Pages only serves static files, so a permanent font change still has
 to be rebuilt and pushed.  The script edits blog.toml and runs build.py for
