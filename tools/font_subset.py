@@ -15,8 +15,9 @@ table and the CSS.  The glyph outlines are unchanged.
     ./tools/font_subset.py --source ~/MapleMono-NF-CN-Regular.ttf
     ./tools/font_subset.py --check
 
-The first command needs fontTools' pyftsubset and woff2_compress.  The second
-only reads the generated font and checks its character coverage.
+The first command needs fontTools' pyftsubset and woff2_compress.  It also
+writes static/fonts/coverage.txt, which build.py checks so a new article cannot
+silently fall back to another font.  The second command only reads the font.
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "static" / "fonts"
 DEFAULT_OUTPUT = FONT_DIR / "blog-mono.woff2"
+COVERAGE = FONT_DIR / "coverage.txt"
 ASCII = "".join(chr(code) for code in range(32, 127))
 EXTRA = "\n\t"
 # Maple Mono NF CN itself has no glyphs for these characters.  They stay in
@@ -113,6 +115,19 @@ def rename_subset(path: Path) -> None:
     font.close()
 
 
+def write_coverage(font_path: Path, coverage_path: Path) -> int:
+    """Record the characters actually present in the generated font."""
+    from fontTools.ttLib import TTFont
+
+    font = TTFont(font_path, lazy=True)
+    characters = sorted(
+        chr(code) for code in (font.getBestCmap() or {}) if not chr(code).isspace()
+    )
+    font.close()
+    coverage_path.write_text("".join(characters), encoding="utf-8")
+    return len(characters)
+
+
 def build_subset(source: Path, output: Path) -> int:
     if not source.is_file():
         print(f"missing source font: {source}", file=sys.stderr)
@@ -151,6 +166,7 @@ def build_subset(source: Path, output: Path) -> int:
         ]
         subprocess.run(command, check=True)
         rename_subset(subset)
+        covered = write_coverage(subset, COVERAGE)
         subprocess.run(["woff2_compress", str(subset)], check=True)
         compressed = subset.with_suffix(".woff2")
         if not compressed.is_file():
@@ -159,7 +175,10 @@ def build_subset(source: Path, output: Path) -> int:
         output.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(compressed, output)
 
-    print(f"wrote {output} ({output.stat().st_size} bytes)")
+    print(
+        f"wrote {output} ({output.stat().st_size} bytes); "
+        f"coverage has {covered} characters"
+    )
     return 0
 
 

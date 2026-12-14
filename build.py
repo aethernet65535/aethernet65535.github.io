@@ -51,6 +51,10 @@ FONT_FALLBACKS = (
 # rebuilds the WOFF2 after the site text changes.
 BUNDLED_FONT_FAMILY = "Blog Mono"
 BUNDLED_FONT_FILE = "fonts/blog-mono.woff2"
+BUNDLED_FONT_COVERAGE = "coverage.txt"
+# These characters are deliberately left to the next font in the CSS stack:
+# the source font has no glyphs for them.
+FONT_KNOWN_FALLBACK = frozenset("\n\r\t≦≧､")
 
 
 class BuildError(Exception):
@@ -618,6 +622,35 @@ def render_search(site: Site) -> str:
     return render_page(site, f"Search - {site.title}", body)
 
 
+def _check_font_coverage(site: Site) -> None:
+    """Fail when a new article needs a character the bundled font lacks."""
+    if site.font_family.casefold() != BUNDLED_FONT_FAMILY.casefold():
+        return
+    coverage = ROOT / "static" / "fonts" / BUNDLED_FONT_COVERAGE
+    if not coverage.is_file():
+        raise BuildError(
+            f"missing font coverage file: {coverage}; "
+            "run tools/font_subset.py with the source font"
+        )
+    available = set(coverage.read_text(encoding="utf-8"))
+    chunks = [site.title, site.heading, site.tagline, site.author]
+    for article in site.articles:
+        chunks.extend((article.title, article.text))
+        chunks.extend(article.tags)
+    required = {
+        char
+        for char in "".join(chunks)
+        if not char.isspace() and char not in FONT_KNOWN_FALLBACK
+    }
+    missing = sorted(required - available)
+    if missing:
+        raise BuildError(
+            "bundled font does not cover "
+            + "".join(missing)
+            + "; run tools/font_subset.py with the source font"
+        )
+
+
 def render_font_css(site: Site) -> str:
     face = ""
     if site.font_family.casefold() == BUNDLED_FONT_FAMILY.casefold():
@@ -662,6 +695,7 @@ def render_search_index(site: Site) -> str:
 
 def build_site(output: Path) -> Site:
     site = load_site(ROOT / "blog.toml")
+    _check_font_coverage(site)
     slugs = tag_slugs(site.articles)
 
     if output == ROOT:
@@ -693,7 +727,9 @@ def build_site(output: Path) -> Site:
         bundled = fonts / "blog-mono.woff2"
         if not bundled.is_file():
             raise BuildError(f"missing bundled font: {bundled}")
-    shutil.copytree(fonts, assets / "fonts")
+    shutil.copytree(
+        fonts, assets / "fonts", ignore=shutil.ignore_patterns(BUNDLED_FONT_COVERAGE)
+    )
 
     (output / ".nojekyll").write_text("", encoding="utf-8")
     (output / "index.html").write_text(render_index(site), encoding="utf-8")

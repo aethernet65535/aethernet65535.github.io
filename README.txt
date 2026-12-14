@@ -104,16 +104,18 @@ The family is configured in blog.toml:
   font_family = "Blog Mono"
 
 The subset covers the characters currently used by src/*.txt,
-templates/*.html, and blog.toml.  New characters outside that set fall back to
-the next family in the CSS stack.  Maple Mono NF CN itself has no glyphs for
-the characters ≦, ≧, and ､; those three also use the next fallback.  After
-changing article text, regenerate the subset from a full Maple Mono NF CN
-font:
+templates/*.html, and blog.toml.  It also writes static/fonts/coverage.txt.
+build.py checks new article text against that file and stops with an error
+instead of silently falling back to another font.  Maple Mono NF CN itself has
+no glyphs for the characters ≦, ≧, and ､; those three are deliberately left
+to the next fallback.  After changing article text, regenerate the subset from
+a full Maple Mono NF CN font:
 
   ./tools/font_subset.py --source /path/to/MapleMono-NF-CN-Regular.ttf
 
 Then run python3 build.py and commit the changed
-static/fonts/blog-mono.woff2.  Check coverage without rebuilding:
+static/fonts/blog-mono.woff2 and static/fonts/coverage.txt.  Check coverage
+without rebuilding:
 
   ./tools/font_subset.py --check
 
@@ -170,7 +172,7 @@ LAYOUT
   src/                 article sources, one .txt file per article
   templates/           HTML templates
   static/              stylesheet, search code, and bundled fonts
-  static/fonts/        Blog Mono subset and OFL license
+  static/fonts/        Blog Mono subset, coverage list, and OFL license
   tools/font.py        list or change the configured font
   tools/font_subset.py rebuild or check the bundled font subset
   tools/commit.py      generate a Conventional Commit message
