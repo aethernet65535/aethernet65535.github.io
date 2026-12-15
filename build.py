@@ -12,6 +12,7 @@ files are never modified.
 from __future__ import annotations
 
 import argparse
+import email.utils
 import html
 import json
 import re
@@ -20,13 +21,16 @@ import sys
 import tomllib
 import unicodedata
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from string import Template
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+LWN_FEED_SOURCE = ROOT / "feeds" / "lwn_free.xml"
+LWN_FEED_NAME = "lwn-free.xml"
 
 # The configured family is tried first; these are fallbacks for systems that do
 # not have it installed.  The generic monospace family is appended separately.
@@ -79,6 +83,7 @@ class Article:
 @dataclass(frozen=True)
 class Site:
     title: str
+    url: str
     heading: str
     tagline: str
     lang: str
@@ -160,6 +165,16 @@ def _parse_font_family(site_data: dict[str, object]) -> str:
     return family
 
 
+def _parse_site_url(site_data: dict[str, object]) -> str:
+    value = _require_str(site_data, "url", "[site]").rstrip("/")
+    parts = urlsplit(value)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        raise BuildError("[site]: 'url' must be an absolute HTTP(S) URL")
+    if parts.query or parts.fragment:
+        raise BuildError("[site]: 'url' must not contain a query or fragment")
+    return value
+
+
 def font_stack(family: str) -> str:
     """Build a CSS font-family value with the configured family first."""
     names: list[str] = []
@@ -187,6 +202,7 @@ def load_site(config_path: Path) -> Site:
         raise BuildError(f"{config_path}: missing [site] table")
 
     title = _require_str(site_data, "title", "[site]")
+    url = _parse_site_url(site_data)
     heading = (
         _require_str(site_data, "heading", "[site]")
         if "heading" in site_data
@@ -259,6 +275,7 @@ def load_site(config_path: Path) -> Site:
 
     return Site(
         title=title,
+        url=url,
         heading=heading,
         tagline=tagline,
         lang=lang,
@@ -536,6 +553,7 @@ def render_page(site: Site, title: str, body: str) -> str:
         "base.html",
         lang=html.escape(site.lang, quote=True),
         title=html.escape(title),
+        feed_title=html.escape(site.title, quote=True),
         body=body,
         author=html.escape(site.author),
         content_license=html.escape(site.content_license),
@@ -622,6 +640,77 @@ def render_search(site: Site) -> str:
     return render_page(site, f"Search - {site.title}", body)
 
 
+def rfc2822(value: date) -> str:
+    return email.utils.format_datetime(
+        datetime(value.year, value.month, value.day, tzinfo=UTC)
+    )
+
+
+def _cdata(text: str) -> str:
+    return "<![CDATA[" + text.replace("]]>", "]]]]><![CDATA[>") + "]]>"
+
+
+def render_feed(site: Site) -> str:
+    """Render the full-text RSS feed for the blog."""
+    articles = site.by_updated()
+    feed_url = f"{site.url}/feed.xml"
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        (
+            '<rss version="2.0" '
+            'xmlns:atom="http://www.w3.org/2005/Atom" '
+            'xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+        ),
+        "  <channel>",
+        f"    <title>{xml_escape(site.title)}</title>",
+        f"    <link>{xml_escape(site.url + '/')}</link>",
+        f"    <description>{xml_escape(site.heading)}</description>",
+        f"    <language>{xml_escape(site.lang)}</language>",
+    ]
+    if articles:
+        lines.append(
+            f"    <lastBuildDate>{rfc2822(articles[0].updated)}</lastBuildDate>"
+        )
+    lines.extend(
+        [
+            (
+                f'    <atom:link href="{xml_escape(feed_url)}" '
+                'rel="self" type="application/rss+xml"/>'
+            ),
+            "    <ttl>1440</ttl>",
+        ]
+    )
+
+    for article in articles:
+        link = f"{site.url}/{article.url}"
+        body = format_article(article.text)
+        if not body.endswith("\n"):
+            body += "\n"
+        content = f"<pre><code>{html.escape(body)}</code></pre>"
+        lines.extend(
+            [
+                "    <item>",
+                f"      <title>{xml_escape(article.title)}</title>",
+                f"      <link>{xml_escape(link)}</link>",
+                (f'      <guid isPermaLink="true">{xml_escape(link)}</guid>'),
+                f"      <pubDate>{rfc2822(article.published)}</pubDate>",
+                (
+                    "      <atom:updated>"
+                    f"{article.updated.isoformat()}T00:00:00Z"
+                    "</atom:updated>"
+                ),
+            ]
+        )
+        for tag in article.tags:
+            lines.append(f"      <category>{xml_escape(tag)}</category>")
+        lines.append(f"      <description>{_cdata(content)}</description>")
+        lines.append(f"      <content:encoded>{_cdata(content)}</content:encoded>")
+        lines.append("    </item>")
+
+    lines.extend(["  </channel>", "</rss>"])
+    return "\n".join(lines) + "\n"
+
+
 def _check_font_coverage(site: Site) -> None:
     """Fail when a new article needs a character the bundled font lacks."""
     if site.font_family.casefold() != BUNDLED_FONT_FAMILY.casefold():
@@ -696,6 +785,8 @@ def render_search_index(site: Site) -> str:
 def build_site(output: Path) -> Site:
     site = load_site(ROOT / "blog.toml")
     _check_font_coverage(site)
+    if not LWN_FEED_SOURCE.is_file():
+        raise BuildError(f"missing LWN feed: {LWN_FEED_SOURCE}")
     slugs = tag_slugs(site.articles)
 
     if output == ROOT:
@@ -741,6 +832,8 @@ def build_site(output: Path) -> Site:
     (output / "search.html").write_text(render_search(site), encoding="utf-8")
     (assets / "font.css").write_text(render_font_css(site), encoding="utf-8")
     (assets / "search-index.js").write_text(render_search_index(site), encoding="utf-8")
+    (output / "feed.xml").write_text(render_feed(site), encoding="utf-8")
+    shutil.copy2(LWN_FEED_SOURCE, output / LWN_FEED_NAME)
     return site
 
 

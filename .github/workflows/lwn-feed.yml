@@ -1,0 +1,80 @@
+name: LWN feed
+
+on:
+  schedule:
+    # 02:16 Asia/Kuala_Lumpur (UTC+8); GitHub cron uses UTC.
+    - cron: "16 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lwn-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out blog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Check out lwn-rss
+        run: |
+          git clone --depth 1 \
+            https://github.com/aethernet65535/lwn-rss.git \
+            "$RUNNER_TEMP/lwn-rss"
+
+      - name: Generate LWN feed
+        run: |
+          old="$RUNNER_TEMP/lwn_free.xml.old"
+          if [ -f feeds/lwn_free.xml ]; then
+            cp feeds/lwn_free.xml "$old"
+          fi
+          site_url=$(python3 -c 'import tomllib; print(tomllib.load(open("blog.toml", "rb"))["site"]["url"].rstrip("/"))')
+          python3 "$RUNNER_TEMP/lwn-rss/lwn_rss.py" --once \
+            --data-dir feeds \
+            --public-base-url "$site_url" \
+            --feed-url "$site_url/lwn-free.xml"
+          python3 - "$old" <<'PY'
+          import sys
+          from pathlib import Path
+
+          new = Path("feeds/lwn_free.xml")
+          old = Path(sys.argv[1])
+
+          def without_build_date(path: Path) -> str:
+              return "\n".join(
+                  line
+                  for line in path.read_text(encoding="utf-8").splitlines()
+                  if "<lastBuildDate>" not in line
+              )
+
+          if old.is_file() and without_build_date(old) == without_build_date(new):
+              new.write_text(old.read_text(encoding="utf-8"), encoding="utf-8")
+              print("LWN feed unchanged.")
+          else:
+              print("LWN feed updated.")
+          PY
+
+      - name: Rebuild site
+        run: python3 build.py
+
+      - name: Commit LWN feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feeds/lwn_free.xml docs/lwn-free.xml
+          if git diff --cached --quiet; then
+            echo "No LWN feed changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(feeds): update LWN feed"
+          git push origin HEAD:master

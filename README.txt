@@ -61,6 +61,28 @@ The script stages everything in the worktree, including untracked files.
 Review --dry-run first if there may be unrelated changes.
 
 
+FEEDS
+-----
+
+The build writes two RSS feeds into docs/:
+
+  feed.xml       full-text feed for all articles
+  lwn-free.xml   LWN free articles, titles and links only
+
+Feed links use [site].url in blog.toml as their public base URL.  Set it to
+the site's absolute URL, without a trailing slash.
+
+The LWN feed source is feeds/lwn_free.xml.  The build copies it to
+docs/lwn-free.xml and fails if the source file is missing.  The file is
+updated by .github/workflows/lwn-feed.yml every day at 02:16 UTC+8.  That
+workflow runs the current lwn-rss repository in --once mode, rebuilds the
+site, and commits only when the feed content changes.  It can also be started
+manually from the Actions tab.
+
+After changing the LWN feed source by hand, run python3 build.py to copy it
+into docs/.
+
+
 ADD AN ARTICLE
 --------------
 
@@ -214,11 +236,14 @@ LAYOUT
   tools/font.py        list or change the configured font
   tools/font_subset.py rebuild or check the bundled font subset
   tools/commit.py      generate a Conventional Commit message
+  feeds/               committed LWN feed source
+  .github/workflows/   scheduled feed update
   docs/                generated site (committed)
 
 The generated site contains index.html, one page per article, tags.html,
-search.html, and assets/ with the stylesheet, font settings, search code,
-and generated search index.  The search runs entirely in the browser.
+search.html, feed.xml, lwn-free.xml, and assets/ with the stylesheet, font
+settings, search code, and generated search index.  The search runs entirely
+in the browser.
 
 
 LICENSE

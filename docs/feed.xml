@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>刘睿彦 (Liew Rui Yan)</title>
+    <link>https://aethernet65535.github.io/</link>
+    <description>Blog of Liew Rui Yan</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://aethernet65535.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <ttl>1440</ttl>
+    <item>
+      <title>创作的自由</title>
+      <link>https://aethernet65535.github.io/cn-creative-freedom.html</link>
+      <guid isPermaLink="true">https://aethernet65535.github.io/cn-creative-freedom.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <atom:updated>2026-12-13T00:00:00Z</atom:updated>
+      <category>share</category>
+      <category>life</category>
+      <description><![CDATA[<pre><code>创作的自由
+==========
+
+&gt; 创造也是自由的。
+
+大部分现代国家赋予了人民不少创作的自由，基本上，只要不向他人宣传有害国家治安的内容，绝大部分国家都允许人民创作任何东西，或者睁一只眼闭一只眼。
+
+但是，这并不直接让人们开始创作，这有许多原因————可能是短视频成瘾、害怕他人的批评、认为自己没有天赋、认为浪费时间。
+
+我认为人人都该尝试创作，很多东西都属于创作————写文章、写日记、写程序、制作音乐、制作视频、烹饪食品、甚至是在别人的帖子/视频下留下评论。
+
+当然，如果您的生活环境不允许您去创作，那么这当然没问题，不创作完全不是一件错误的事情。幸福地、道德地生活比其他什么都重要。
+
+我为什么开始创作？
+===================
+
+&gt; 大量的无聊令人不悦。
+
+如果不算上代码，只算上文章的话，那么我创作基本只有一个原因————消灭无聊。
+
+我基本只有在睡房里才会浏览视频、播客或其他依赖音频的内容。这主要是因为我不希望自己的音频打扰到他人。但是，我总不可能一辈子呆在睡房，我有时候会外面，这就会导致我在外面会特别无聊，因为我没有任何可浏览的内容。
+
+一开始，我只好去看看 Linux-MM 里各种各样奇怪的 Patch。不过毕竟不是什么 Patch 都能让我兴奋，能让人兴奋的 Patch 始终是少数。所以，我就接触到了 RSS，我开始浏览 LWN 和 Solidot，但是这些来源的更新频率始终不够我读。所以，我必须找到更多高质量的文章来源才能消灭无聊。
+
+我一直有一个奇怪的偏好————我不是很喜欢看什么“RSS 精选”之类的 RSS 推荐帖子，我倾向于从我的日常生活中发现那些高质量的 RSS。就像我更喜欢在某次交流、看视频、玩游戏、听播客时发现不同的音乐、游戏、书籍一样。和我其他大多数的偏好不一样，这个偏好我无法说它是一个实用、合理的偏好，我甚至不知道它存在的原因。
+
+可想而知，这个偏好只会让我找到高质量 RSS 的可能性变低。所以，我就开始想，我要怎么找到更多我喜欢的 RSS 呢？于是，我想到了一个超级好的方法————我自己写。
+
+自己写文章，不仅可以让脑子多思考，还可以写出我真正喜欢的东西。毕竟，作为一个至少会说话的人，我认为我还是可以表达我的想法的，尽管可能不会写得很好看。而且，我们总不可能主动写下自己不喜欢的东西吧？我想大部分人不会那样做。
+
+所以，我开始创作就是因为无聊，并且我知道我自己喜欢看什么，我也知道自己可以写出什么。
+
+您为什么不创作？
+=================
+
+我想大部分不创作的原因基本只有两个：害怕他人的批评、或者认为这件事情很浪费时间。
+
+如果您害怕被他人批评的话，您或许可以尝试不让您的创作出现在那群您害怕的人面前，不要让他们看到。比如说，您可以在社交媒体上开小号，然后在上面发布您的内容。或者，有另一个更好的方法：仔细想想，如果您真的被批评了，您的损失到底有多大？这些损失比创作带来的乐趣还大吗？如果并没有的话，或许您应该尝试创作。
+
+如果您认为这件事情浪费时间的话，那么，您是认为它无法直接带来什么收益吗？如果您是因为这样而不敢创作的话，我希望您不要继续这么想，只要生活条件允许，您就可以勇敢地去创作，即使创作并不直接带来金钱或名声。试想，如果您所生活的世界没有金钱的话，您会想创作吗？如果您认为会的话，就去尝试。
+
+您为什么应该尝试创作？
+=======================
+
+我认为创作可以让我们想得更多，获得更多知识。我不怎么爱读书，不过我特别喜欢创作，创作本身对我来说就是一件非常开心的事情，只要是我自己想要的创作。
+
+我想大部分人也是同样的，大部分不创作大概率只是一些观念问题，大部分时候它的成本和损失都不会很大，大部分人完全有能力承担，并享受它带来的收益。
+
+而且，试想一下，您不只是消费其他人的内容，而是其他人同时在消费着您的内容，难道这不让您兴奋吗？我很喜欢这种互相帮助、互相分享的感觉，这在我看来是一件值得推崇的事情。
+
+为什么您也可以不创作？
+=======================
+
+&gt; 选择的自由。
+
+虽然这篇文章用到了大量的“应该”，但其实创作并不是任何人的义务，即使完全不创作，在道德上也是完成没有错的，任何人也不应该因为不创作本身被批评。更准确地来说，应该说“您可以去尝试”、或者“我建议您去尝试”，而不是您“必须”去尝试。不创作也是创作的其中一个必要的自由。
+</code></pre>]]></description>
+      <content:encoded><![CDATA[<pre><code>创作的自由
+==========
+
+&gt; 创造也是自由的。
+
+大部分现代国家赋予了人民不少创作的自由，基本上，只要不向他人宣传有害国家治安的内容，绝大部分国家都允许人民创作任何东西，或者睁一只眼闭一只眼。
+
+但是，这并不直接让人们开始创作，这有许多原因————可能是短视频成瘾、害怕他人的批评、认为自己没有天赋、认为浪费时间。
+
+我认为人人都该尝试创作，很多东西都属于创作————写文章、写日记、写程序、制作音乐、制作视频、烹饪食品、甚至是在别人的帖子/视频下留下评论。
+
+当然，如果您的生活环境不允许您去创作，那么这当然没问题，不创作完全不是一件错误的事情。幸福地、道德地生活比其他什么都重要。
+
+我为什么开始创作？
+===================
+
+&gt; 大量的无聊令人不悦。
+
+如果不算上代码，只算上文章的话，那么我创作基本只有一个原因————消灭无聊。
+
+我基本只有在睡房里才会浏览视频、播客或其他依赖音频的内容。这主要是因为我不希望自己的音频打扰到他人。但是，我总不可能一辈子呆在睡房，我有时候会外面，这就会导致我在外面会特别无聊，因为我没有任何可浏览的内容。
+
+一开始，我只好去看看 Linux-MM 里各种各样奇怪的 Patch。不过毕竟不是什么 Patch 都能让我兴奋，能让人兴奋的 Patch 始终是少数。所以，我就接触到了 RSS，我开始浏览 LWN 和 Solidot，但是这些来源的更新频率始终不够我读。所以，我必须找到更多高质量的文章来源才能消灭无聊。
+
+我一直有一个奇怪的偏好————我不是很喜欢看什么“RSS 精选”之类的 RSS 推荐帖子，我倾向于从我的日常生活中发现那些高质量的 RSS。就像我更喜欢在某次交流、看视频、玩游戏、听播客时发现不同的音乐、游戏、书籍一样。和我其他大多数的偏好不一样，这个偏好我无法说它是一个实用、合理的偏好，我甚至不知道它存在的原因。
+
+可想而知，这个偏好只会让我找到高质量 RSS 的可能性变低。所以，我就开始想，我要怎么找到更多我喜欢的 RSS 呢？于是，我想到了一个超级好的方法————我自己写。
+
+自己写文章，不仅可以让脑子多思考，还可以写出我真正喜欢的东西。毕竟，作为一个至少会说话的人，我认为我还是可以表达我的想法的，尽管可能不会写得很好看。而且，我们总不可能主动写下自己不喜欢的东西吧？我想大部分人不会那样做。
+
+所以，我开始创作就是因为无聊，并且我知道我自己喜欢看什么，我也知道自己可以写出什么。
+
+您为什么不创作？
+=================
+
+我想大部分不创作的原因基本只有两个：害怕他人的批评、或者认为这件事情很浪费时间。
+
+如果您害怕被他人批评的话，您或许可以尝试不让您的创作出现在那群您害怕的人面前，不要让他们看到。比如说，您可以在社交媒体上开小号，然后在上面发布您的内容。或者，有另一个更好的方法：仔细想想，如果您真的被批评了，您的损失到底有多大？这些损失比创作带来的乐趣还大吗？如果并没有的话，或许您应该尝试创作。
+
+如果您认为这件事情浪费时间的话，那么，您是认为它无法直接带来什么收益吗？如果您是因为这样而不敢创作的话，我希望您不要继续这么想，只要生活条件允许，您就可以勇敢地去创作，即使创作并不直接带来金钱或名声。试想，如果您所生活的世界没有金钱的话，您会想创作吗？如果您认为会的话，就去尝试。
+
+您为什么应该尝试创作？
+=======================
+
+我认为创作可以让我们想得更多，获得更多知识。我不怎么爱读书，不过我特别喜欢创作，创作本身对我来说就是一件非常开心的事情，只要是我自己想要的创作。
+
+我想大部分人也是同样的，大部分不创作大概率只是一些观念问题，大部分时候它的成本和损失都不会很大，大部分人完全有能力承担，并享受它带来的收益。
+
+而且，试想一下，您不只是消费其他人的内容，而是其他人同时在消费着您的内容，难道这不让您兴奋吗？我很喜欢这种互相帮助、互相分享的感觉，这在我看来是一件值得推崇的事情。
+
+为什么您也可以不创作？
+=======================
+
+&gt; 选择的自由。
+
+虽然这篇文章用到了大量的“应该”，但其实创作并不是任何人的义务，即使完全不创作，在道德上也是完成没有错的，任何人也不应该因为不创作本身被批评。更准确地来说，应该说“您可以去尝试”、或者“我建议您去尝试”，而不是您“必须”去尝试。不创作也是创作的其中一个必要的自由。
+</code></pre>]]></content:encoded>
+    </item>
+    <item>
+      <title>关于我</title>
+      <link>https://aethernet65535.github.io/cn-about-me.html</link>
+      <guid isPermaLink="true">https://aethernet65535.github.io/cn-about-me.html</guid>
+      <pubDate>Tue, 24 Mar 2026 00:00:00 +0000</pubDate>
+      <atom:updated>2026-12-12T00:00:00Z</atom:updated>
+      <category>about</category>
+      <description><![CDATA[<pre><code>刘睿彦 Liew Rui Yan
+===================
+
+&gt; Fantazio ne estas sen siaj uzoj.
+
+我是一名自由软件爱好者。
+
+我目前较常做的事情是：
+
+- 向 OSM 贡献本地 POI 信息
+- 修复一些安卓 App 的 Bug
+
+主要研究与兴趣
+--------------
+
+- 内存管理（Memory Management）
+- Linux 内核（Linux Kernel）
+- OSM（OpenStreetMap）
+
+我在读什么？
+------------
+
+我现在在读一个多页压缩的 Patch [2]，好像推进几年了。虽说 mTHP + ZRAM 这个组合有些怪怪的，在内存紧张时申请 mTHP 多少也有些不地道。不过，看看也不错，主要是这东西感觉太有趣了！最近几年 mTHP 都好火，特别是内存压缩和 SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Swap Out 是老早以前的事情了，没想到是近几年的（2024 左右）。
+
+联系方式
+--------
+
+- 邮件：aethernet65535@gmail.com
+- Telegram：https://t.me/Aether65535
+- GitHub：https://github.com/aethernet65535
+
+其他
+----
+
+- Linux 贡献记录 [1]
+
+引用
+----
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&amp;q=Liew+Rui+Yan
+[2] https://lore.kernel.org/linux-mm/20261212110548.2540976-1-nzzhao.sigma@gmail.com/T/#u
+</code></pre>]]></description>
+      <content:encoded><![CDATA[<pre><code>刘睿彦 Liew Rui Yan
+===================
+
+&gt; Fantazio ne estas sen siaj uzoj.
+
+我是一名自由软件爱好者。
+
+我目前较常做的事情是：
+
+- 向 OSM 贡献本地 POI 信息
+- 修复一些安卓 App 的 Bug
+
+主要研究与兴趣
+--------------
+
+- 内存管理（Memory Management）
+- Linux 内核（Linux Kernel）
+- OSM（OpenStreetMap）
+
+我在读什么？
+------------
+
+我现在在读一个多页压缩的 Patch [2]，好像推进几年了。虽说 mTHP + ZRAM 这个组合有些怪怪的，在内存紧张时申请 mTHP 多少也有些不地道。不过，看看也不错，主要是这东西感觉太有趣了！最近几年 mTHP 都好火，特别是内存压缩和 SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Swap Out 是老早以前的事情了，没想到是近几年的（2024 左右）。
+
+联系方式
+--------
+
+- 邮件：aethernet65535@gmail.com
+- Telegram：https://t.me/Aether65535
+- GitHub：https://github.com/aethernet65535
+
+其他
+----
+
+- Linux 贡献记录 [1]
+
+引用
+----
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&amp;q=Liew+Rui+Yan
+[2] https://lore.kernel.org/linux-mm/20261212110548.2540976-1-nzzhao.sigma@gmail.com/T/#u
+</code></pre>]]></content:encoded>
+    </item>
+    <item>
+      <title>我如何管理文件</title>
+      <link>https://aethernet65535.github.io/cn-how-i-manage-file.html</link>
+      <guid isPermaLink="true">https://aethernet65535.github.io/cn-how-i-manage-file.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <atom:updated>2026-12-12T00:00:00Z</atom:updated>
+      <category>share</category>
+      <description><![CDATA[<pre><code>我如何管理文件
+==============
+
+&gt; 如果成本太高，收益太少，自然没必要管理。
+
+文件管理对我而言一直是一个很重要的技能，它能帮助我更好的查找我的文件。这同时也是一个学习成本不高且收益（对我）极高的技能。
+
+文件管理也不止对人类重要，对 AI 也同样重要，良好的文件管理法可以让 AI 仅凭文件名就猜测出文件内大致的内容，进而让 AI 搜索的效率更高，使用的 Tokens 更少。
+
+文件命名法
+==========
+
+首先，我认为最重要的就是命名了，一般来说，我会这样命名文件和目录：
+
+&#x27;&#x27;&#x27;
+docs
+├── assets
+│   ├── font.css
+│   ├── search-index.js
+│   ├── search.js
+│   └── style.css
+├── cn-about-me.html
+├── cn-lwn-free-kernel-rss.html
+├── cn-virtme-ng.html
+├── index.html
+├── search.html
+├── tags.html
+└── todo.html
+&#x27;&#x27;&#x27;
+
+相比起我在 C 语言中习惯使用的 snake_case [1]，我在文件命名上更加喜欢 kebab-case，这主要是因为前者不需要按 Shift，后者需要。
+
+另外，我倾向于让所有文件名都只使用 ASCII [2] 字符。这可以让我在使用英语键盘时更方便也更快速地搜索到我想要的东西，而不需要切换到中文输入法。
+
+例外
+----
+
+不过有一个例外，那就是我从外面批量下载的文件，如果我要一个一个修改这些文件的文件名就会消耗我许多的精力。所以大部分我从外部批量下载的文件名并不完全符合我刚刚所说的文件命名法。
+
+&#x27;&#x27;&#x27;
+川田まみ/LINKAGE
+├── 01 - CLIMAX.opus
+├── 02 - PSI-missing.opus
+├── 03 - TOY.opus
+├── 04 - 言葉､心の声.opus
+├── 05 - Prophecy.opus
+├── 06 - in answer.opus
+├── 07 - masterpiece.opus
+├── 08 - アウェアネス.opus
+├── 09 - linkage.opus
+├── 10 - 未来の粒～I&#x27;m formed～.opus
+└── 11 - All in good time.opus
+&#x27;&#x27;&#x27;
+
+文件结构整理
+============
+
+文件结构管理也是很重要的，如果我们只有一对好看、规整的文件名，但是文件却乱乱放，没有好好整理，同样无法让我们查找文件的效率变高。
+
+我的所有个人文件几乎都被保存在同一个目录下，名为 &#x27;65535&#x27;。这么做的好处是，我想要把我的个人文件迁移到另一台设备时，可以只复制一个目录。
+
+PS：当然，如果您所生活的环境允许您使用传输速度超级快的存储设备的话，您当然也可以直接把 Root（/）当成是您的个人文件目录，毕竟它确实存储了您所有的个人文件。
+
+我创建多个目录，各个目录各自承担着不同的职责。
+
+&#x27;&#x27;&#x27;
+65535
+├── box         # 杂物（最容易乱的目录）
+├── music       # 音乐
+├── pictures    # 图片
+├── video       # 视频
+└── workspace   # 代码
+&#x27;&#x27;&#x27;
+
+由于我生活的照片并不多，音乐和视频我基本也是从外部批量下载的，所以那些目录并不需要我过多地整理。我消耗最多精力的地方是 &#x27;workspace&#x27; 目录。
+
+&#x27;&#x27;&#x27;
+workspace
+├── env     # 我的环境相关文件
+├── lab     # 我的个人项目
+├── mail    # LKML [3] 邮件
+├── oss     # 外部项目
+└── tmp     # 杂物（依旧是最容易乱的）
+&#x27;&#x27;&#x27;
+
+我创建目录的逻辑就是————只要我创建了这个目录后，可以存放足够多的文件/目录，那么我就会创建。还有另一个就是，如果一个目录内文件过多了，并且这个目录并不是独属于某个项目的目录，我也会给它们找一下共同点，然后创建目录，然后把这些相似的文件/目录丢进去。
+
+注意
+----
+
+需要注意的是，这些文件管理法不是专门为管理一个项目的文件结构写的。如果您想知道怎么管理一个项目的文件结构的话，您可以尝试去搜索您项目类型的文件管理法，比如说 &#x27;android app file structure&#x27;、&#x27;website development file structure&#x27;。这些肯定会更有效，而且项目的文件管理法应该容易搜 65535 倍。
+
+[1] https://en.wikipedia.org/wiki/Snake_case
+[2] https://en.wikipedia.org/wiki/ASCII
+[3] http://lore.kernel.org
+</code></pre>]]></description>
+      <content:encoded><![CDATA[<pre><code>我如何管理文件
+==============
+
+&gt; 如果成本太高，收益太少，自然没必要管理。
+
+文件管理对我而言一直是一个很重要的技能，它能帮助我更好的查找我的文件。这同时也是一个学习成本不高且收益（对我）极高的技能。
+
+文件管理也不止对人类重要，对 AI 也同样重要，良好的文件管理法可以让 AI 仅凭文件名就猜测出文件内大致的内容，进而让 AI 搜索的效率更高，使用的 Tokens 更少。
+
+文件命名法
+==========
+
+首先，我认为最重要的就是命名了，一般来说，我会这样命名文件和目录：
+
+&#x27;&#x27;&#x27;
+docs
+├── assets
+│   ├── font.css
+│   ├── search-index.js
+│   ├── search.js
+│   └── style.css
+├── cn-about-me.html
+├── cn-lwn-free-kernel-rss.html
+├── cn-virtme-ng.html
+├── index.html
+├── search.html
+├── tags.html
+└── todo.html
+&#x27;&#x27;&#x27;
+
+相比起我在 C 语言中习惯使用的 snake_case [1]，我在文件命名上更加喜欢 kebab-case，这主要是因为前者不需要按 Shift，后者需要。
+
+另外，我倾向于让所有文件名都只使用 ASCII [2] 字符。这可以让我在使用英语键盘时更方便也更快速地搜索到我想要的东西，而不需要切换到中文输入法。
+
+例外
+----
+
+不过有一个例外，那就是我从外面批量下载的文件，如果我要一个一个修改这些文件的文件名就会消耗我许多的精力。所以大部分我从外部批量下载的文件名并不完全符合我刚刚所说的文件命名法。
+
+&#x27;&#x27;&#x27;
+川田まみ/LINKAGE
+├── 01 - CLIMAX.opus
+├── 02 - PSI-missing.opus
+├── 03 - TOY.opus
+├── 04 - 言葉､心の声.opus
+├── 05 - Prophecy.opus
+├── 06 - in answer.opus
+├── 07 - masterpiece.opus
+├── 08 - アウェアネス.opus
+├── 09 - linkage.opus
+├── 10 - 未来の粒～I&#x27;m formed～.opus
+└── 11 - All in good time.opus
+&#x27;&#x27;&#x27;
+
+文件结构整理
+============
+
+文件结构管理也是很重要的，如果我们只有一对好看、规整的文件名，但是文件却乱乱放，没有好好整理，同样无法让我们查找文件的效率变高。
+
+我的所有个人文件几乎都被保存在同一个目录下，名为 &#x27;65535&#x27;。这么做的好处是，我想要把我的个人文件迁移到另一台设备时，可以只复制一个目录。
+
+PS：当然，如果您所生活的环境允许您使用传输速度超级快的存储设备的话，您当然也可以直接把 Root（/）当成是您的个人文件目录，毕竟它确实存储了您所有的个人文件。
+
+我创建多个目录，各个目录各自承担着不同的职责。
+
+&#x27;&#x27;&#x27;
+65535
+├── box         # 杂物（最容易乱的目录）
+├── music       # 音乐
+├── pictures    # 图片
+├── video       # 视频
+└── workspace   # 代码
+&#x27;&#x27;&#x27;
+
+由于我生活的照片并不多，音乐和视频我基本也是从外部批量下载的，所以那些目录并不需要我过多地整理。我消耗最多精力的地方是 &#x27;workspace&#x27; 目录。
+
+&#x27;&#x27;&#x27;
+workspace
+├── env     # 我的环境相关文件
+├── lab     # 我的个人项目
+├── mail    # LKML [3] 邮件
+├── oss     # 外部项目
+└── tmp     # 杂物（依旧是最容易乱的）
+&#x27;&#x27;&#x27;
+
+我创建目录的逻辑就是————只要我创建了这个目录后，可以存放足够多的文件/目录，那么我就会创建。还有另一个就是，如果一个目录内文件过多了，并且这个目录并不是独属于某个项目的目录，我也会给它们找一下共同点，然后创建目录，然后把这些相似的文件/目录丢进去。
+
+注意
+----
+
+需要注意的是，这些文件管理法不是专门为管理一个项目的文件结构写的。如果您想知道怎么管理一个项目的文件结构的话，您可以尝试去搜索您项目类型的文件管理法，比如说 &#x27;android app file structure&#x27;、&#x27;website development file structure&#x27;。这些肯定会更有效，而且项目的文件管理法应该容易搜 65535 倍。
+
+[1] https://en.wikipedia.org/wiki/Snake_case
+[2] https://en.wikipedia.org/wiki/ASCII
+[3] http://lore.kernel.org
+</code></pre>]]></content:encoded>
+    </item>
+    <item>
+      <title>TODO List</title>
+      <link>https://aethernet65535.github.io/todo.html</link>
+      <guid isPermaLink="true">https://aethernet65535.github.io/todo.html</guid>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 +0000</pubDate>
+      <atom:updated>2026-12-11T00:00:00Z</atom:updated>
+      <category>android</category>
+      <category>todo</category>
+      <description><![CDATA[<pre><code>TODO List
+=========
+
+Thunderbird Android
+===================
+
+[Z] - &#x27;Signature preview&#x27; 自动折叠纯文本换行
+
+详情：
+
+&#x27;&#x27;&#x27;
+Thunderbird 允许 HTML 签名，所以 HTML 默认折叠文本，真的要换行就得写
+&#x27;&lt;br&gt;&#x27;。
+
+我写的邮件大部分是纯文本，换行只需要敲一下换行符就好了。
+
+但是，在输入纯文本签名时，&#x27;Signature preview&#x27; 会把换行符吞掉，因为它把文
+本当成 HTML 来处理了。这会造成一些小困扰。
+&#x27;&#x27;&#x27;
+
+链接：https://github.com/thunderbird/thunderbird-android/issues/12120#issuecomment-7608923828
+
+[Z] - 键盘覆盖输入栏焦点
+
+详情：
+
+&#x27;&#x27;&#x27;
+一般情况下，我唤醒输入法时，我会希望输入栏不被输入法键盘覆盖，因为我想知
+道我输入什么。
+
+不过 Thunderbird Android 的部分界面并不完全如我所预期的运作————它的一些
+输入栏会被键盘覆盖，这令我有些困扰。
+&#x27;&#x27;&#x27;
+
+[Z] - 状态过时
+
+详情：
+
+&#x27;&#x27;&#x27;
+在 &#x27;Edit identity&#x27; 修改好信息，点击 &#x27;SAVE&#x27; 按钮后，会返回上一级（Manage
+identities）。此时，我们会发现在 &#x27;Edit identity&#x27; 中修改的 &#x27;Identity
+description&#x27; 并没有被修改（其实只是页面没更新）。
+
+这时候，重新点进去 &#x27;Edit identity&#x27; 时，我们会发现所有信息都没有成功修改
+（也是页面没更新）。
+
+其实所有信息都已经被保存好了，只是页面状态没有更新，还用着旧的信息，这就
+导致我们的误会。这对我来说是一个不小的问题。
+&#x27;&#x27;&#x27;
+
+Obtainium
+=========
+
+[Z] - 下载任务无意义进行
+
+详情：
+
+&#x27;&#x27;&#x27;
+删除应用后，手动执行的下载任务也不会停止。
+
+这个问题可能可以通过下滑刷新时检查下载任务与 App 列表来解决。
+&#x27;&#x27;&#x27;
+
+[Z] - App 版本号难以重新检查
+
+详情：
+
+&#x27;&#x27;&#x27;
+目前，我找不到任何方法来让 Obtainium 重新检查版本号。
+
+这有些影响体验，但不是大问题。或许我们可以增加一个按钮，或在刷新页面时顺
+便检查 App 版本号。
+&#x27;&#x27;&#x27;
+
+Every Door
+==========
+
+[Z] - Background imagery 不保存选项
+
+[Z] - 简体中文映射问题
+
+Victoria Launcher
+=================
+
+[Z] - 新增选项：滑动字母条边缘镜像
+
+[Z] - 新增特性：根据汉语拼音归类字母
+
+[Z] - 新增翻译：简体中文
+
+TODO 怎么看？
+=============
+
+[Z] - 未讨论成功
+[W] - 已讨论成功
+
+做好的去哪了？
+--------------
+
+做好了自然没必要留在 TODO List 啦！ o(*≧▽≦)ツ
+</code></pre>]]></description>
+      <content:encoded><![CDATA[<pre><code>TODO List
+=========
+
+Thunderbird Android
+===================
+
+[Z] - &#x27;Signature preview&#x27; 自动折叠纯文本换行
+
+详情：
+
+&#x27;&#x27;&#x27;
+Thunderbird 允许 HTML 签名，所以 HTML 默认折叠文本，真的要换行就得写
+&#x27;&lt;br&gt;&#x27;。
+
+我写的邮件大部分是纯文本，换行只需要敲一下换行符就好了。
+
+但是，在输入纯文本签名时，&#x27;Signature preview&#x27; 会把换行符吞掉，因为它把文
+本当成 HTML 来处理了。这会造成一些小困扰。
+&#x27;&#x27;&#x27;
+
+链接：https://github.com/thunderbird/thunderbird-android/issues/12120#issuecomment-7608923828
+
+[Z] - 键盘覆盖输入栏焦点
+
+详情：
+
+&#x27;&#x27;&#x27;
+一般情况下，我唤醒输入法时，我会希望输入栏不被输入法键盘覆盖，因为我想知
+道我输入什么。
+
+不过 Thunderbird Android 的部分界面并不完全如我所预期的运作————它的一些
+输入栏会被键盘覆盖，这令我有些困扰。
+&#x27;&#x27;&#x27;
+
+[Z] - 状态过时
+
+详情：
+
+&#x27;&#x27;&#x27;
+在 &#x27;Edit identity&#x27; 修改好信息，点击 &#x27;SAVE&#x27; 按钮后，会返回上一级（Manage
+identities）。此时，我们会发现在 &#x27;Edit identity&#x27; 中修改的 &#x27;Identity
+description&#x27; 并没有被修改（其实只是页面没更新）。
+
+这时候，重新点进去 &#x27;Edit identity&#x27; 时，我们会发现所有信息都没有成功修改
+（也是页面没更新）。
+
+其实所有信息都已经被保存好了，只是页面状态没有更新，还用着旧的信息，这就
+导致我们的误会。这对我来说是一个不小的问题。
+&#x27;&#x27;&#x27;
+
+Obtainium
+=========
+
+[Z] - 下载任务无意义进行
+
+详情：
+
+&#x27;&#x27;&#x27;
+删除应用后，手动执行的下载任务也不会停止。
+
+这个问题可能可以通过下滑刷新时检查下载任务与 App 列表来解决。
+&#x27;&#x27;&#x27;
+
+[Z] - App 版本号难以重新检查
+
+详情：
+
+&#x27;&#x27;&#x27;
+目前，我找不到任何方法来让 Obtainium 重新检查版本号。
+
+这有些影响体验，但不是大问题。或许我们可以增加一个按钮，或在刷新页面时顺
+便检查 App 版本号。
+&#x27;&#x27;&#x27;
+
+Every Door
+==========
+
+[Z] - Background imagery 不保存选项
+
+[Z] - 简体中文映射问题
+
+Victoria Launcher
+=================
+
+[Z] - 新增选项：滑动字母条边缘镜像
+
+[Z] - 新增特性：根据汉语拼音归类字母
+
+[Z] - 新增翻译：简体中文
+
+TODO 怎么看？
+=============
+
+[Z] - 未讨论成功
+[W] - 已讨论成功
+
+做好的去哪了？
+--------------
+
+做好了自然没必要留在 TODO List 啦！ o(*≧▽≦)ツ
+</code></pre>]]></content:encoded>
+    </item>
+    <item>
+      <title>LWN Free Kernel RSS</title>
+      <link>https://aethernet65535.github.io/cn-lwn-free-kernel-rss.html</link>
+      <guid isPermaLink="true">https://aethernet65535.github.io/cn-lwn-free-kernel-rss.html</guid>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 +0000</pubDate>
+      <atom:updated>2026-08-30T00:00:00Z</atom:updated>
+      <category>tools</category>
+      <category>python</category>
+      <description><![CDATA[<pre><code>LWN Kernel Free RSS
+===================
+
+最近，我开发了一款工具，名为 LWN-Kernel-Free-RSS。
+
+开发这款工具的原因是目前 LWN 提供的 RSS 默认包含许多付费文章。而我即没有钱，更没有支付渠道来在保护期内阅读这些文章。
+
+这款工具可以通过简单地执行简单的命令来获取一个局域网内有效的 RSS 地址，Feed 内所有的文章都是 LWN 的 Kernel 相关免费文章。
+
+&#x27;&#x27;&#x27;
+    # 每 24 小时获取发布日期距今小于 30 天且大于 14 天的 Kernel 免费文章
+    $ lwn-rss --period month \
+      --data-dir ./data \
+      &gt; ./data/lwn-rss.log 2&gt;&amp;1
+&#x27;&#x27;&#x27;
+
+这款工具目前并还没有上传到 GitHub，因为我是使用 Deepseek 辅助开发的，大部分的代码由它来写，所以我需要先进行一些修改和代码 Review 才可以上传到 GitHub 上供人们使用。
+
+考虑到对这款工具有需求的人不会很多，我不会把大多数精力消耗在这个项目上。
+</code></pre>]]></description>
+      <content:encoded><![CDATA[<pre><code>LWN Kernel Free RSS
+===================
+
+最近，我开发了一款工具，名为 LWN-Kernel-Free-RSS。
+
+开发这款工具的原因是目前 LWN 提供的 RSS 默认包含许多付费文章。而我即没有钱，更没有支付渠道来在保护期内阅读这些文章。
+
+这款工具可以通过简单地执行简单的命令来获取一个局域网内有效的 RSS 地址，Feed 内所有的文章都是 LWN 的 Kernel 相关免费文章。
+
+&#x27;&#x27;&#x27;
+    # 每 24 小时获取发布日期距今小于 30 天且大于 14 天的 Kernel 免费文章
+    $ lwn-rss --period month \
+      --data-dir ./data \
+      &gt; ./data/lwn-rss.log 2&gt;&amp;1
+&#x27;&#x27;&#x27;
+
+这款工具目前并还没有上传到 GitHub，因为我是使用 Deepseek 辅助开发的，大部分的代码由它来写，所以我需要先进行一些修改和代码 Review 才可以上传到 GitHub 上供人们使用。
+
+考虑到对这款工具有需求的人不会很多，我不会把大多数精力消耗在这个项目上。
+</code></pre>]]></content:encoded>
+    </item>
+    <item>
+      <title>virtme-ng</title>
+      <link>https://aethernet65535.github.io/cn-virtme-ng.html</link>
+      <guid isPermaLink="true">https://aethernet65535.github.io/cn-virtme-ng.html</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <atom:updated>2026-08-29T00:00:00Z</atom:updated>
+      <category>kernel</category>
+      <category>tools</category>
+      <description><![CDATA[<pre><code>[工具推荐] virtme-ng
+====================
+
+在做内核开发时，我们常常需要测试自己写的修复是否能够正常运行，但是使用 QEMU 又需要经过一些复杂的配置才能启动自定义 Linux 内核。
+
+对于有需要快速编译 + 测试的人来说，可以试试这一款名为 virtme-ng 的工具。
+
+Swap - 交换空间
+---------------
+
+不知为何，我在 virtme-ng 上无法使用 Swap。我目前的 Workaround 是用 ZRAM 代替。对比 Swap 的话好设置不少：
+
+&#x27;&#x27;&#x27;
+    # modprobe zram
+    # echo &lt;size&gt; | sudo tee /sys/block/zram0/disksizeA
+    # mkswap /dev/zram0
+    # swapon /dev/zram0
+&#x27;&#x27;&#x27;
+
+如果无法如预期地使用的话，可能是因为内核没有编译 ZRAM，请检查以下配置：
+
+&#x27;&#x27;&#x27;
+    -&gt; Device Drivers
+      -&gt; Block devices
+        -&gt; Compressed RAM block device support
+        -&gt; zstd compression support (optional)
+&#x27;&#x27;&#x27;
+
+请确保 Compressed RAM block device support 已经启用，如果有需要的话可以顺便启用 zstd compression support，zstd 是个快且压缩率不错的压缩算法。
+
+项目相关链接
+------------
+
+Github: https://github.com/arighi/virtme-ng
+</code></pre>]]></description>
+      <content:encoded><![CDATA[<pre><code>[工具推荐] virtme-ng
+====================
+
+在做内核开发时，我们常常需要测试自己写的修复是否能够正常运行，但是使用 QEMU 又需要经过一些复杂的配置才能启动自定义 Linux 内核。
+
+对于有需要快速编译 + 测试的人来说，可以试试这一款名为 virtme-ng 的工具。
+
+Swap - 交换空间
+---------------
+
+不知为何，我在 virtme-ng 上无法使用 Swap。我目前的 Workaround 是用 ZRAM 代替。对比 Swap 的话好设置不少：
+
+&#x27;&#x27;&#x27;
+    # modprobe zram
+    # echo &lt;size&gt; | sudo tee /sys/block/zram0/disksizeA
+    # mkswap /dev/zram0
+    # swapon /dev/zram0
+&#x27;&#x27;&#x27;
+
+如果无法如预期地使用的话，可能是因为内核没有编译 ZRAM，请检查以下配置：
+
+&#x27;&#x27;&#x27;
+    -&gt; Device Drivers
+      -&gt; Block devices
+        -&gt; Compressed RAM block device support
+        -&gt; zstd compression support (optional)
+&#x27;&#x27;&#x27;
+
+请确保 Compressed RAM block device support 已经启用，如果有需要的话可以顺便启用 zstd compression support，zstd 是个快且压缩率不错的压缩算法。
+
+项目相关链接
+------------
+
+Github: https://github.com/arighi/virtme-ng
+</code></pre>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
