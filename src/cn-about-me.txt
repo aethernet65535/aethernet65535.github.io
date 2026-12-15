@@ -9,12 +9,14 @@
 - 向 OSM 贡献本地 POI 信息
 - 修复一些安卓 App 的 Bug
 
+
 主要研究与兴趣
 --------------
 
 - 内存管理（Memory Management）
 - Linux 内核（Linux Kernel）
 - OSM（OpenStreetMap）
+
 
 我在读什么？
 ------------
@@ -25,6 +27,15 @@
 SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Swap Out 是老早
 以前的事情了，没想到是近几年的（2024 左右）。
 
+
+我正在关注什么博客 / RSS？
+--------------------------
+
+https://lutaonan.com - 技术生活分享
+https://cloud.solidot.org - 新闻
+https://lwn.net - Linux 内核新闻
+
+
 联系方式
 --------
 
@@ -32,10 +43,12 @@ SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Sw
 - Telegram：https://t.me/Aether65535
 - GitHub：https://github.com/aethernet65535
 
+
 其他
 ----
 
 - Linux 贡献记录 [1]
+
 
 引用
 ----

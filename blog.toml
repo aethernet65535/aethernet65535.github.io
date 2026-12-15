@@ -22,7 +22,7 @@ code_license_url = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
 name = "cn-about-me"
 title = "关于我"
 date = "2026-03-24"
-updated = "2026-12-12"
+updated = "2026-12-16"
 tags = ["about"]
 pinned = true
 
@@ -41,13 +41,6 @@ updated = "2026-12-11"
 tags = ["android", "todo"]
 
 [[articles]]
-name = "cn-lwn-free-kernel-rss"
-title = "LWN Free Kernel RSS"
-date = "2026-08-30"
-update = "2026-08-30"
-tags = ["tools", "python"]
-
-[[articles]]
 name = "cn-how-i-manage-file"
 title = "我如何管理文件"
 date = "2026-12-11"
@@ -60,3 +53,10 @@ title = "创作的自由"
 date = "2026-12-13"
 updated = "2026-12-13"
 tags = ["share", "life"]
+
+[[articles]]
+name = "cn-my-free-software-life"
+title = "自由软件推荐"
+date = "2026-12-16"
+updated = "2026-12-16"
+tags = ["life", "tools"]

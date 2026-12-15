@@ -1,6 +1,7 @@
 TODO List
 =========
 
+
 Thunderbird Android
 ===================
 
@@ -41,6 +42,7 @@ description' 并没有被修改（其实只是页面没更新）。
 导致我们的误会。这对我来说是一个不小的问题。
 '''
 
+
 Obtainium
 =========
 
@@ -61,12 +63,14 @@ Obtainium
 便检查 App 版本号。
 '''
 
+
 Every Door
 ==========
 
 [Z] - Background imagery 不保存选项
 
 [Z] - 简体中文映射问题
+
 
 Victoria Launcher
 =================
@@ -78,12 +82,12 @@ Victoria Launcher
 [Z] - 新增翻译：简体中文
 
 
-
 TODO 怎么看？
 =============
 
 [Z] - 未讨论成功
 [W] - 已讨论成功
+
 
 做好的去哪了？
 --------------
