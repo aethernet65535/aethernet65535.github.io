@@ -33,6 +33,8 @@ jobs:
             "$RUNNER_TEMP/lwn-rss"
 
       - name: Generate LWN feed
+        env:
+          TZ: UTC
         run: |
           old="$RUNNER_TEMP/lwn_free.xml.old"
           if [ -f feeds/lwn_free.xml ]; then

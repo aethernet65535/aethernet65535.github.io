@@ -5,16 +5,9 @@
     <link>https://aethernet65535.github.io</link>
     <description>Free LWN.net articles, published after the 14-day paywall grace period.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 17:10:11 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 17:12:51 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/lwn-free.xml" rel="self" type="application/rss+xml"/>
     <ttl>1440</ttl>
-    <item>
-      <title>Hardening system-call dispatch</title>
-      <link>https://lwn.net/Articles/1110591/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1110591/</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Hardening system-call dispatch</description>
-    </item>
     <item>
       <title>Asymmetric cryptography is feeling the squeeze</title>
       <link>https://lwn.net/Articles/1110270/</link>
