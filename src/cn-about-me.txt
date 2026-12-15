@@ -28,14 +28,6 @@ SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Sw
 以前的事情了，没想到是近几年的（2024 左右）。
 
 
-我正在关注什么博客 / RSS？
---------------------------
-
-https://lutaonan.com - 技术生活分享
-https://cloud.solidot.org - 新闻
-https://lwn.net - Linux 内核新闻
-
-
 联系方式
 --------
 
