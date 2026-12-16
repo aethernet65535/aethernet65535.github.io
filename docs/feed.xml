@@ -5,7 +5,7 @@
     <link>https://aethernet65535.github.io/</link>
     <description>Blog of Liew Rui Yan</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>1440</ttl>
     <item>
@@ -13,8 +13,8 @@
       <link>https://aethernet65535.github.io/cn-about-me.html</link>
       <guid isPermaLink="true">https://aethernet65535.github.io/cn-about-me.html</guid>
       <pubDate>Tue, 24 Mar 2026 00:00:00 +0000</pubDate>
-      <atom:updated>2026-12-16T00:00:00Z</atom:updated>
-      <category>about</category>
+      <atom:updated>2026-12-17T00:00:00Z</atom:updated>
+      <category>life</category>
       <description><![CDATA[<pre><code>刘睿彦 Liew Rui Yan
 ===================
 
@@ -34,10 +34,12 @@
 - Linux 内核（Linux Kernel）
 - OSM（OpenStreetMap）
 
-我在读什么？
+我在做什么？
 ------------
 
-我现在在读一个多页压缩的 Patch [2]，好像推进几年了。虽说 mTHP + ZRAM 这个组合有些怪怪的，在内存紧张时申请 mTHP 多少也有些不地道。不过，看看也不错，主要是这东西感觉太有趣了！最近几年 mTHP 都好火，特别是内存压缩和 SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Swap Out 是老早以前的事情了，没想到是近几年的（2024 左右）。
+我最近正在尝试找 Linux-MM 的 Patch 来 Review————当然只是练习，大概率不会真的去回复。我想通过这样更加了解 Linux。我目前正在 Review 的 Patch [2]是关于 ZRAM 的。所以，我因此得去学习 SWAP 和 ZRAM。SWAP 我之前有粗略地理解过，不过现在基本都得重学了。
+
+如果在学习 SWAP 和 ZRAM 时有些累了，我也会去 Review 一下 LLM 给我写的 Android App 的 Patch，确认实现了我的需求，并且没有看起来有问题的代码。
 
 联系方式
 --------
@@ -55,7 +57,7 @@
 ----
 
 [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&amp;q=Liew+Rui+Yan
-[2] https://lore.kernel.org/linux-mm/20261212110548.2540976-1-nzzhao.sigma@gmail.com/T/#u
+[2] https://lore.kernel.org/linux-mm/20261211072047.1868714-1-chenhongfeng0212@gmail.com
 </code></pre>]]></description>
       <content:encoded><![CDATA[<pre><code>刘睿彦 Liew Rui Yan
 ===================
@@ -76,10 +78,12 @@
 - Linux 内核（Linux Kernel）
 - OSM（OpenStreetMap）
 
-我在读什么？
+我在做什么？
 ------------
 
-我现在在读一个多页压缩的 Patch [2]，好像推进几年了。虽说 mTHP + ZRAM 这个组合有些怪怪的，在内存紧张时申请 mTHP 多少也有些不地道。不过，看看也不错，主要是这东西感觉太有趣了！最近几年 mTHP 都好火，特别是内存压缩和 SWAP 相关的领域什么的，一直改进，我还以为 mTHP 可以直接 Swap Out 是老早以前的事情了，没想到是近几年的（2024 左右）。
+我最近正在尝试找 Linux-MM 的 Patch 来 Review————当然只是练习，大概率不会真的去回复。我想通过这样更加了解 Linux。我目前正在 Review 的 Patch [2]是关于 ZRAM 的。所以，我因此得去学习 SWAP 和 ZRAM。SWAP 我之前有粗略地理解过，不过现在基本都得重学了。
+
+如果在学习 SWAP 和 ZRAM 时有些累了，我也会去 Review 一下 LLM 给我写的 Android App 的 Patch，确认实现了我的需求，并且没有看起来有问题的代码。
 
 联系方式
 --------
@@ -97,7 +101,7 @@
 ----
 
 [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&amp;q=Liew+Rui+Yan
-[2] https://lore.kernel.org/linux-mm/20261212110548.2540976-1-nzzhao.sigma@gmail.com/T/#u
+[2] https://lore.kernel.org/linux-mm/20261211072047.1868714-1-chenhongfeng0212@gmail.com
 </code></pre>]]></content:encoded>
     </item>
     <item>
