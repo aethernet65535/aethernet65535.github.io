@@ -5,9 +5,30 @@
     <link>https://aethernet65535.github.io</link>
     <description>Free LWN.net articles, published after the 14-day paywall grace period.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 08:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:59:38 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/lwn-free.xml" rel="self" type="application/rss+xml"/>
     <ttl>1440</ttl>
+    <item>
+      <title>Publii: a headless CMS for static web sites</title>
+      <link>https://lwn.net/Articles/1109473/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1109473/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Publii: a headless CMS for static web sites</description>
+    </item>
+    <item>
+      <title>Brief items</title>
+      <link>https://lwn.net/Articles/1108402/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1108402/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Brief items</description>
+    </item>
+    <item>
+      <title>Announcements</title>
+      <link>https://lwn.net/Articles/1108403/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1108403/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Announcements</description>
+    </item>
     <item>
       <title>Hardening system-call dispatch</title>
       <link>https://lwn.net/Articles/1110591/</link>
@@ -77,13 +98,6 @@
       <guid isPermaLink="true">https://lwn.net/Articles/1106913/</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <description>Zellij manages terminal workspaces with style</description>
-    </item>
-    <item>
-      <title>A new generation of futexes</title>
-      <link>https://lwn.net/Articles/1102988/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1102988/</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A new generation of futexes</description>
     </item>
   </channel>
 </rss>
