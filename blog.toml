@@ -5,8 +5,8 @@
 title = "刘睿彦 (Liew Rui Yan)"
 # Absolute site URL used by the RSS feeds. No trailing slash.
 url = "https://aethernet65535.github.io"
-heading = "Blog of Liew Rui Yan"
-tagline = "> 自由万岁！"
+heading = "Liew Rui Yan"
+tagline = "> 自由！"
 lang = "zh-CN"
 author = "Liew Rui Yan"
 # First family in the CSS stack.  `./tools/font.py list` shows installed names.

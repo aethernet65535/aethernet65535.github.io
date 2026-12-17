@@ -30,6 +30,16 @@
 Android App 的 Patch，确认实现了我的需求，并且没有看起来有问题的代码。
 
 
+我关注的其他 RSS Feed
+---------------------
+
+- Randy Lu (https://lutaonan.com/rss.xml)
+- SeongJae Park (https://sjp38.github.io/posts/index.xml)
+- Bingbeann (https://bingbeann.github.io)
+- Solidot (https://www.solidot.org/index.rss)
+- LWN.net (https://lwn.net/) (https://aethernet65535.github.io/lwn-free.xml)
+
+
 联系方式
 --------
 

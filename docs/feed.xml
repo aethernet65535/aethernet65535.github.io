@@ -3,7 +3,7 @@
   <channel>
     <title>刘睿彦 (Liew Rui Yan)</title>
     <link>https://aethernet65535.github.io/</link>
-    <description>Blog of Liew Rui Yan</description>
+    <description>Liew Rui Yan</description>
     <language>zh-CN</language>
     <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/feed.xml" rel="self" type="application/rss+xml"/>
@@ -40,6 +40,15 @@
 我最近正在尝试找 Linux-MM 的 Patch 来 Review————当然只是练习，大概率不会真的去回复。我想通过这样更加了解 Linux。我目前正在 Review 的 Patch [2]是关于 ZRAM 的。所以，我因此得去学习 SWAP 和 ZRAM。SWAP 我之前有粗略地理解过，不过现在基本都得重学了。
 
 如果在学习 SWAP 和 ZRAM 时有些累了，我也会去 Review 一下 LLM 给我写的 Android App 的 Patch，确认实现了我的需求，并且没有看起来有问题的代码。
+
+我关注的其他 RSS Feed
+---------------------
+
+- Randy Lu (https://lutaonan.com/rss.xml)
+- SeongJae Park (https://sjp38.github.io/posts/index.xml)
+- Bingbeann (https://bingbeann.github.io)
+- Solidot (https://www.solidot.org/index.rss)
+- LWN.net (https://lwn.net/) (https://aethernet65535.github.io/lwn-free.xml)
 
 联系方式
 --------
@@ -84,6 +93,15 @@
 我最近正在尝试找 Linux-MM 的 Patch 来 Review————当然只是练习，大概率不会真的去回复。我想通过这样更加了解 Linux。我目前正在 Review 的 Patch [2]是关于 ZRAM 的。所以，我因此得去学习 SWAP 和 ZRAM。SWAP 我之前有粗略地理解过，不过现在基本都得重学了。
 
 如果在学习 SWAP 和 ZRAM 时有些累了，我也会去 Review 一下 LLM 给我写的 Android App 的 Patch，确认实现了我的需求，并且没有看起来有问题的代码。
+
+我关注的其他 RSS Feed
+---------------------
+
+- Randy Lu (https://lutaonan.com/rss.xml)
+- SeongJae Park (https://sjp38.github.io/posts/index.xml)
+- Bingbeann (https://bingbeann.github.io)
+- Solidot (https://www.solidot.org/index.rss)
+- LWN.net (https://lwn.net/) (https://aethernet65535.github.io/lwn-free.xml)
 
 联系方式
 --------
