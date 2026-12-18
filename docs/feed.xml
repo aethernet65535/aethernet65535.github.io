@@ -5,7 +5,7 @@
     <link>https://aethernet65535.github.io/</link>
     <description>Liew Rui Yan</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>1440</ttl>
     <item>
@@ -13,7 +13,7 @@
       <link>https://aethernet65535.github.io/cn-about-me.html</link>
       <guid isPermaLink="true">https://aethernet65535.github.io/cn-about-me.html</guid>
       <pubDate>Tue, 24 Mar 2026 00:00:00 +0000</pubDate>
-      <atom:updated>2026-12-17T00:00:00Z</atom:updated>
+      <atom:updated>2026-12-18T00:00:00Z</atom:updated>
       <category>life</category>
       <description><![CDATA[<pre><code>刘睿彦 Liew Rui Yan
 ===================
@@ -44,11 +44,11 @@
 我关注的其他 RSS Feed
 ---------------------
 
-- Randy Lu (https://lutaonan.com/rss.xml)
-- SeongJae Park (https://sjp38.github.io/posts/index.xml)
 - Bingbeann (https://bingbeann.github.io)
-- Solidot (https://www.solidot.org/index.rss)
+- DAMON (https://damonitor.github.io/posts/index.xml)
 - LWN.net (https://lwn.net/) (https://aethernet65535.github.io/lwn-free.xml)
+- Randy Lu (https://lutaonan.com/rss.xml)
+- Solidot (https://www.solidot.org/index.rss)
 
 联系方式
 --------
@@ -97,11 +97,11 @@
 我关注的其他 RSS Feed
 ---------------------
 
-- Randy Lu (https://lutaonan.com/rss.xml)
-- SeongJae Park (https://sjp38.github.io/posts/index.xml)
 - Bingbeann (https://bingbeann.github.io)
-- Solidot (https://www.solidot.org/index.rss)
+- DAMON (https://damonitor.github.io/posts/index.xml)
 - LWN.net (https://lwn.net/) (https://aethernet65535.github.io/lwn-free.xml)
+- Randy Lu (https://lutaonan.com/rss.xml)
+- Solidot (https://www.solidot.org/index.rss)
 
 联系方式
 --------
