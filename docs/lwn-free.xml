@@ -5,9 +5,16 @@
     <link>https://aethernet65535.github.io</link>
     <description>Free LWN.net articles, published after the 14-day paywall grace period.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 21:59:38 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 21:54:10 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/lwn-free.xml" rel="self" type="application/rss+xml"/>
     <ttl>1440</ttl>
+    <item>
+      <title>A step toward scatterlist removal</title>
+      <link>https://lwn.net/Articles/1111121/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1111121/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A step toward scatterlist removal</description>
+    </item>
     <item>
       <title>Publii: a headless CMS for static web sites</title>
       <link>https://lwn.net/Articles/1109473/</link>
@@ -91,13 +98,6 @@
       <guid isPermaLink="true">https://lwn.net/Articles/1107150/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>Announcements</description>
-    </item>
-    <item>
-      <title>Zellij manages terminal workspaces with style</title>
-      <link>https://lwn.net/Articles/1106913/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1106913/</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Zellij manages terminal workspaces with style</description>
     </item>
   </channel>
 </rss>
