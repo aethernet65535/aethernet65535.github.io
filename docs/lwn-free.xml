@@ -5,9 +5,23 @@
     <link>https://aethernet65535.github.io</link>
     <description>Free LWN.net articles, published after the 14-day paywall grace period.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 21:30:09 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:27:52 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/lwn-free.xml" rel="self" type="application/rss+xml"/>
     <ttl>1440</ttl>
+    <item>
+      <title>Debian APT may obsolete some repository configurations in 2027</title>
+      <link>https://lwn.net/Articles/1108845/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1108845/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Debian APT may obsolete some repository configurations in 2027</description>
+    </item>
+    <item>
+      <title>A native API for Linux configuration: varlink + systemd</title>
+      <link>https://lwn.net/Articles/1107815/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1107815/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A native API for Linux configuration: varlink + systemd</description>
+    </item>
     <item>
       <title>A step toward scatterlist removal</title>
       <link>https://lwn.net/Articles/1111121/</link>
@@ -63,13 +77,6 @@
       <guid isPermaLink="true">https://lwn.net/Articles/1103714/</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
       <description>Tainting (or not) on manual driver binding</description>
-    </item>
-    <item>
-      <title>Bringing the Agama installer to openSUSE Tumbleweed</title>
-      <link>https://lwn.net/Articles/1107830/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1107830/</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Bringing the Agama installer to openSUSE Tumbleweed</description>
     </item>
   </channel>
 </rss>
