@@ -29,7 +29,7 @@ Swap - 交换空间
 
 &#x27;&#x27;&#x27;
     # modprobe zram
-    # echo &lt;size&gt; | sudo tee /sys/block/zram0/disksizeA
+    # echo &lt;size&gt; &gt; /sys/block/zram0/disksize
     # mkswap /dev/zram0
     # swapon /dev/zram0
 &#x27;&#x27;&#x27;
