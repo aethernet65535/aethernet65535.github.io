@@ -5,9 +5,16 @@
     <link>https://aethernet65535.github.io</link>
     <description>Free LWN.net articles, published after the 14-day paywall grace period.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 22:47:56 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 22:48:08 +0000</lastBuildDate>
     <atom:link href="https://aethernet65535.github.io/lwn-free.xml" rel="self" type="application/rss+xml"/>
     <ttl>1440</ttl>
+    <item>
+      <title>Better response time on heterogeneous systems</title>
+      <link>https://lwn.net/Articles/1112689/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1112689/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Better response time on heterogeneous systems</description>
+    </item>
     <item>
       <title>Progress in the slow removal of high memory</title>
       <link>https://lwn.net/Articles/1111617/</link>
